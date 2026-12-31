@@ -19,7 +19,7 @@ window.CAREER_DATA = {
       "Engineer with 6+ years of experience scaling data pipelines using PySpark, Databricks, dbt, and dimensional warehouses across AWS, GCP, and Azure. Currently at PropertyFinder UAE, I own core MENA B2C marketing and identity-resolution data streams end to end—partnering with stakeholders, app/web teams, and data scientists to ship reliable, compliant datasets.",
     location: "India · Remote / Open to Relocation",
     availability: "Open to new opportunities",
-    resumePdfUrl: "./resume.pdf",
+    resumePdfUrl: "https://docs.google.com/document/d/1CzyKwb_CD4qEJBpkWlyZmdt2OIpL02D7f6_jJtyvVU4/export?format=pdf",
     links: {
       github: "https://github.com/ashishraj-eng",
       linkedin: "https://www.linkedin.com/in/ashishraj97/",
@@ -344,11 +344,11 @@ window.CAREER_DATA = {
     {
       name: "Data-Engineering",
       url: "https://github.com/ashishraj-eng/Data-Engineering",
-      language: "Python · SQL",
+      language: "Python · SQL · dbt · Dagster · PySpark · Terraform",
       category: "Featured Proof of Work",
       description:
-        "Production-inspired data engineering utilities: AWS DMS task triggers & log cleanup, S3 connectivity and file validation, DynamoDB operations, Redshift view backups and serializable isolation debugging SQL, Airflow DAG scaffolding, SFTP transfers, and SaaS API exporters (Facebook, TikTok, Klaviyo, Freshdesk, Target, Google Sheets).",
-      tags: ["AWS DMS", "Redshift", "S3", "Airflow", "Python", "SQL", "APIs"],
+        "End-to-end local-first DuckDB + dbt + Dagster marketing attribution pipeline (edge SHA-256 PII hashing, dead-letter validation, incremental + SCD2 snapshots, data contracts, blocking 3-sigma/freshness checks), PySpark 4.x attribution job, Terraform AWS lakehouse (S3/Glue/Athena/IAM), sanitized Senior DE case studies, curated utilities, and 4-job GitHub Actions CI.",
+      tags: ["DuckDB", "dbt", "Dagster", "PySpark", "Terraform", "AWS Redshift", "SQL", "GitHub Actions"],
       featured: true
     },
     {

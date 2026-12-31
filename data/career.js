@@ -19,7 +19,7 @@ window.CAREER_DATA = {
       "Engineer with 6+ years of experience scaling data pipelines using PySpark, Databricks, dbt, and dimensional warehouses across AWS, GCP, and Azure. Currently at PropertyFinder UAE, I own core MENA B2C marketing and identity-resolution data streams end to end—partnering with stakeholders, app/web teams, and data scientists to ship reliable, compliant datasets.",
     location: "India · Remote / Open to Relocation",
     availability: "Open to new opportunities",
-    resumePdfUrl: "", // Optional: add "./resume.pdf" to link a downloadable PDF instead of print view
+    resumePdfUrl: "./resume.pdf",
     links: {
       github: "https://github.com/ashishraj-eng",
       linkedin: "https://www.linkedin.com/in/ashishraj97/",

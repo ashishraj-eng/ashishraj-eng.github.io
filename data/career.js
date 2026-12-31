@@ -52,15 +52,15 @@ window.CAREER_DATA = {
 
   // Scannable 30-second "Impact Wins" Bento across all organizations
   impactWins: [
-    { metric: "60 → <10m", label: "Reporting Latency", detail: "Snowflake → Redshift migration & QuickSight validation", org: "PropertyFinder", roleId: "propertyfinder-uae" },
-    { metric: "~41 hrs/wk", label: "Compute Reclaimed", detail: "Zero-downtime DDL tuning on top 10% TB-scale tables", org: "PropertyFinder", roleId: "propertyfinder-uae" },
-    { metric: "90%", label: "Faster BI Queries", detail: "Star & snowflake dimensional schemas for US rollout", org: "Accordion", roleId: "accordion-india" },
-    { metric: "200+", label: "Brands Unified", detail: "Multi-channel CRM, marketing & pricing ELT platform", org: "Razor Group", roleId: "razor-group" },
-    { metric: "80+", label: "ML Scoring Features", detail: "Intent & identity mapping (Snowplow, GA4, Firebase, Kochava)", org: "PropertyFinder", roleId: "propertyfinder-uae" },
-    { metric: "99.73%", label: "Data Reliability", detail: "Automated 3-sigma validation checks across pipelines", org: "Accordion", roleId: "accordion-india" },
-    { metric: "185", label: "Dead Assets Retired", detail: "data.ai decommission + 10-wk CEO dashboard gap caught", org: "PropertyFinder", roleId: "propertyfinder-uae" },
-    { metric: "40%", label: "Migration Efficiency", detail: "AWS DMS pipelines bridging Azure, MySQL & Redshift", org: "Accordion", roleId: "accordion-india" },
-    { metric: "22%", label: "Lead Gap Resolved", detail: "Cross-platform discrepancy & app install outage RCA", org: "PropertyFinder", roleId: "propertyfinder-uae" }
+    { metric: "60 → <10m", label: "Reporting Latency", detail: "Snowflake → Redshift migration & QuickSight validation", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["cloud", "warehousing"] },
+    { metric: "~41 hrs/wk", label: "Compute Reclaimed", detail: "Zero-downtime DDL tuning on top 10% TB-scale tables", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["warehousing", "cloud"] },
+    { metric: "90%", label: "Faster BI Queries", detail: "Star & snowflake dimensional schemas for US rollout", org: "Accordion", roleId: "accordion-india", themes: ["warehousing", "pipelines"] },
+    { metric: "200+", label: "Brands Unified", detail: "Multi-channel CRM, marketing & pricing ELT platform", org: "Razor Group", roleId: "razor-group", themes: ["pipelines", "cloud", "warehousing"] },
+    { metric: "80+", label: "ML Scoring Features", detail: "Intent & identity mapping (Snowplow, GA4, Firebase, Kochava)", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["analytics-ml", "pipelines"] },
+    { metric: "99.73%", label: "Data Reliability", detail: "Automated 3-sigma validation checks across pipelines", org: "Accordion", roleId: "accordion-india", themes: ["governance"] },
+    { metric: "185", label: "Dead Assets Retired", detail: "data.ai decommission + 10-wk CEO dashboard gap caught", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["governance", "leadership", "pipelines"] },
+    { metric: "40%", label: "Migration Efficiency", detail: "AWS DMS pipelines bridging Azure, MySQL & Redshift", org: "Accordion", roleId: "accordion-india", themes: ["cloud", "pipelines"] },
+    { metric: "22%", label: "Lead Gap Resolved", detail: "Cross-platform discrepancy & app install outage RCA", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["governance", "analytics-ml"] }
   ],
 
   themes: [
@@ -87,12 +87,30 @@ window.CAREER_DATA = {
       headline:
         "Owned B2C marketing and attribution data end to end—cutting reporting latency from 60 to under 10 minutes, reclaiming ~41 compute-hours/week, and powering ML lead scoring.",
       highlights: [
-        "Internalized third-party B2C marketing pipelines across MENA into Dagster, Athena, and Redshift, completing cross-region infrastructure migration to Singapore.",
-        "Diagnosed I/O bottlenecks across double-digit TB production schemas (top 10% highest-volume tables) and applied zero-downtime distribution/sort-key DDL changes, reclaiming ~41 compute-hours/week (~2,450 min/wk).",
-        "Migrated backend datasets from Snowflake to Redshift and validated QuickSight against Tableau—cutting reporting latency from 60 to under 10 minutes prior to executive sign-off.",
-        "Built 80+ dbt features spanning consumer intent/behavior signals and cross-source identity mapping (Firebase, GA4, Kochava, Snowplow) feeding revenue-driving ML lead-scoring models.",
-        "Shipped automated data quality framework for core attribution (freshness monitoring, ownership routing, 8 layered dbt tests, on-call runbook) and root-caused 100+ critical incidents—including an app install-tracking outage and a 22% cross-platform lead discrepancy.",
-        "Enforced PII privacy compliance across WhatsApp, call, and email lead pipelines by decrypting sensitive fields once at the edge and storing identifiers exclusively as SHA-256 hashes."
+        {
+          text: "Internalized third-party B2C marketing pipelines across MENA into Dagster, Athena, and Redshift, completing cross-region infrastructure migration to Singapore.",
+          themes: ["pipelines", "cloud"]
+        },
+        {
+          text: "Diagnosed I/O bottlenecks across double-digit TB production schemas (top 10% highest-volume tables) and applied zero-downtime distribution/sort-key DDL changes, reclaiming ~41 compute-hours/week (~2,450 min/wk).",
+          themes: ["warehousing", "cloud"]
+        },
+        {
+          text: "Migrated backend datasets from Snowflake to Redshift and validated QuickSight against Tableau—cutting reporting latency from 60 to under 10 minutes prior to executive sign-off.",
+          themes: ["cloud", "warehousing", "leadership"]
+        },
+        {
+          text: "Built 80+ dbt features spanning consumer intent/behavior signals and cross-source identity mapping (Firebase, GA4, Kochava, Snowplow) feeding revenue-driving ML lead-scoring models.",
+          themes: ["analytics-ml", "pipelines"]
+        },
+        {
+          text: "Shipped automated data quality framework for core attribution (freshness monitoring, ownership routing, 8 layered dbt tests, on-call runbook) and root-caused 100+ critical incidents—including an app install-tracking outage and a 22% cross-platform lead discrepancy.",
+          themes: ["governance", "leadership"]
+        },
+        {
+          text: "Enforced PII privacy compliance across WhatsApp, call, and email lead pipelines by decrypting sensitive fields once at the edge and storing identifiers exclusively as SHA-256 hashes.",
+          themes: ["governance", "pipelines"]
+        }
       ],
       themes: ["pipelines", "cloud", "warehousing", "governance", "analytics-ml", "leadership"],
       themeStrength: {
@@ -161,10 +179,22 @@ window.CAREER_DATA = {
       headline:
         "Scaled cloud warehouse architecture, enterprise data lineage, and automated review-sentiment pipelines across 200+ global e-commerce brands.",
       highlights: [
-        "Engineered cloud data warehouse architecture and ELT pipelines ingesting structured and semi-structured multi-channel data (CRM, marketing, pricing APIs) for 200+ global e-commerce brands.",
-        "Architected enterprise data lineage frameworks and unified data dictionaries, improving dataset cataloging, dependency visibility, and compliance audit resolution time.",
-        "Built an automated sentiment-analysis pipeline over unstructured customer review text, mapping negative feedback topics to product SKUs to accelerate inventory fixes and vendor quality alerts.",
-        "Partnered with analytics teams, business stakeholders, and distributed engineering groups to translate strategic needs into production-ready data products."
+        {
+          text: "Engineered cloud data warehouse architecture and ELT pipelines ingesting structured and semi-structured multi-channel data (CRM, marketing, pricing APIs) for 200+ global e-commerce brands.",
+          themes: ["pipelines", "cloud", "warehousing"]
+        },
+        {
+          text: "Architected enterprise data lineage frameworks and unified data dictionaries, improving dataset cataloging, dependency visibility, and compliance audit resolution time.",
+          themes: ["governance", "warehousing"]
+        },
+        {
+          text: "Built an automated sentiment-analysis pipeline over unstructured customer review text, mapping negative feedback topics to product SKUs to accelerate inventory fixes and vendor quality alerts.",
+          themes: ["analytics-ml", "pipelines"]
+        },
+        {
+          text: "Partnered with analytics teams, business stakeholders, and distributed engineering groups to translate strategic needs into production-ready data products.",
+          themes: ["leadership"]
+        }
       ],
       themes: ["pipelines", "cloud", "warehousing", "governance", "analytics-ml", "leadership"],
       themeStrength: {
@@ -219,13 +249,28 @@ window.CAREER_DATA = {
       headline:
         "Delivered terabyte-scale cloud migrations, Airflow orchestration, PySpark tuning, and dimensional schemas—accelerating BI query performance by 90% and achieving 99.73% reliability.",
       highlights: [
-        "Led a team of 2 engineers over a 3-month engagement to design and deploy end-to-end pipelines for CorePower Yoga US, enabling real-time marketing analytics and user engagement tracking.",
-        "Executed terabyte-scale multi-source DB migrations, API redirects, and JSON/XML feeds for AT&T and VORYS; deployed AWS DMS pipelines across Azure, MySQL, and Redshift—improving efficiency by 40%.",
-        "Orchestrated multi-system DAGs in Apache Airflow for a Function of Beauty US market rollout, designing star and snowflake schemas that accelerated BI query performance by 90%.",
-        "Reduced real-time tracking latency for Transplace via PySpark pipeline optimization, SQL tuning, and storage partitioning; delivered BI data marts cutting analytics response time to under 10 minutes.",
-        "Established automated 3-sigma data quality validation checks across education platforms, achieving 99.73% data reliability."
+        {
+          text: "Led a team of 2 engineers over a 3-month engagement to design and deploy end-to-end pipelines for CorePower Yoga US, enabling real-time marketing analytics and user engagement tracking.",
+          themes: ["leadership", "pipelines"]
+        },
+        {
+          text: "Executed terabyte-scale multi-source DB migrations, API redirects, and JSON/XML feeds for AT&T and VORYS; deployed AWS DMS pipelines across Azure, MySQL, and Redshift—improving efficiency by 40%.",
+          themes: ["cloud", "pipelines"]
+        },
+        {
+          text: "Orchestrated multi-system DAGs in Apache Airflow for a Function of Beauty US market rollout, designing star and snowflake schemas that accelerated BI query performance by 90%.",
+          themes: ["pipelines", "warehousing"]
+        },
+        {
+          text: "Reduced real-time tracking latency for Transplace via PySpark pipeline optimization, SQL tuning, and storage partitioning; delivered BI data marts cutting analytics response time to under 10 minutes.",
+          themes: ["warehousing", "pipelines"]
+        },
+        {
+          text: "Established automated 3-sigma data quality validation checks across education platforms, achieving 99.73% data reliability.",
+          themes: ["governance"]
+        }
       ],
-      themes: ["pipelines", "cloud", "warehousing", "governance", "analytics-ml", "leadership"],
+      themes: ["pipelines", "cloud", "warehousing", "governance", "leadership"],
       themeStrength: {
         pipelines: 3,
         cloud: 3,

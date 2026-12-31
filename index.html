@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashish Raj — Senior Data Engineer</title>
-  <meta name="description" content="Interactive career flow, impact metrics, and cross-organization engineering portfolio for Ashish Raj (Senior Data Engineer)." />
+  <title>Ashish Raj — Senior Data Engineer | Dubai &amp; Remote Global</title>
+  <meta
+    name="description"
+    content="Ashish Raj — Senior Data Engineer with 6 years of experience building scalable data platforms, Databricks/Delta Lake &amp; Snowflake lakehouse architectures, and reliable cloud-native pipelines on AWS &amp; GCP. Open to Dubai relocation and remote-first global roles."
+  />
   <meta property="og:title" content="Ashish Raj — Senior Data Engineer" />
-  <meta property="og:description" content="6+ years scaling enterprise data pipelines, DBT/Dagster/Airflow, and reliable analytics across PropertyFinder UAE, Razor Group GmbH, and Accordion India." />
+  <meta
+    property="og:description"
+    content="Building scalable data platforms, modern lakehouse architectures and reliable cloud-native data systems. 6 years experience across PropertyFinder UAE, Razor Group GmbH, and Accordion India."
+  />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ashishraj-eng.github.io/" />
   <meta name="theme-color" content="#07080d" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +23,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2027.3" />
+  <link rel="stylesheet" href="styles.css?v=2027.4" />
 </head>
 <body>
   <!-- Scroll Reading Progress -->
@@ -30,19 +37,6 @@
     <div class="grid-overlay"></div>
   </div>
 
-  <!-- Optional draft banner toggled via `showTemplateBanner` in data/career.js -->
-  <div id="template-banner" class="template-banner" hidden>
-    <div class="container template-banner__inner">
-      <span>
-        <strong>Draft Preview:</strong> Experience entries are editable placeholders in
-        <code>data/career.js</code>. GitHub links are already live from <code>@ashishraj-eng</code>.
-      </span>
-      <button id="dismiss-banner" class="banner-dismiss" type="button" aria-label="Dismiss preview notice">
-        Dismiss
-      </button>
-    </div>
-  </div>
-
   <!-- Floating Glass Pill Navigation -->
   <header class="nav-shell">
     <div class="nav-pill">
@@ -52,10 +46,12 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#career-flow">Career DAG</a>
+        <a href="#career-flow">Career</a>
         <a href="#impact-matrix">Matrix</a>
-        <a href="#proof-of-work">Proof of Work</a>
-        <a href="#skills">Stack</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#proof-of-work">Projects</a>
+        <a href="#skills">Expertise</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -79,10 +75,11 @@
         </button>
 
         <button id="resume-action-btn" class="btn btn-primary btn-sm" type="button">
-          Resume PDF
+          Resume
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7"></path>
-            <path d="M7 7h10v10"></path>
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
           </svg>
         </button>
       </div>
@@ -90,136 +87,69 @@
   </header>
 
   <main id="top">
-    <!-- 2027 Asymmetric Bento Hero -->
+    <!-- Asymmetric Bento Hero — 5-Second Seniority & Positioning -->
     <section id="overview" class="hero">
       <div class="container">
         <div class="bento-hero">
-          <!-- Main Intro Spotlight Card -->
           <div class="bento-card hero-intro spotlight-card reveal">
             <div class="hero-top-row">
               <span class="status-pill">
                 <span class="pulse-dot" aria-hidden="true"></span>
-                <span id="hero-availability">Open to new opportunities</span>
+                <span id="hero-availability">Open to Dubai, UAE Relocation &amp; Remote-First Global Roles</span>
               </span>
-              <span class="hero-location" id="hero-location">India · Remote / Open to Relocation</span>
+            </div>
+
+            <div class="hero-id-row">
+              <span class="hero-role" id="hero-identity">Ashish Raj · Senior Data Engineer</span>
+              <span class="hero-meta-chip" id="hero-exp">6 Years Experience</span>
+              <span class="hero-meta-chip" id="hero-location">Based in India</span>
             </div>
 
             <h1 class="hero-title">
-              <span id="hero-name">Ashish Raj</span><br />
-              <span class="hero-accent-line">building <em>reliable</em> data systems.</span>
+              Building <em>scalable</em> data platforms, modern lakehouse architectures and reliable cloud-native systems.
             </h1>
 
-            <p class="hero-role" id="hero-role">Senior Data Engineer</p>
             <p class="hero-summary" id="hero-summary"></p>
 
+            <div class="hero-stack-strip" id="hero-stack-strip" aria-label="Primary technical stack"></div>
+
             <div class="hero-ctas">
-              <a href="#career-flow" class="btn btn-primary">
-                Explore Career Flow
+              <button id="hero-resume-btn" type="button" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 10 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+                Download Resume
+              </button>
+              <a href="#proof-of-work" class="btn btn-secondary">
+                Explore Projects
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
               </a>
-              <button id="copy-email-btn" class="btn btn-secondary" type="button">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                </svg>
-                Copy Email
-              </button>
-              <a id="cta-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-ghost">
-                GitHub ↗
+              <a href="#contact" class="btn btn-ghost-bordered">
+                Contact Me
               </a>
-              <a id="cta-linkedin" href="https://www.linkedin.com/in/ashishraj97/" target="_blank" rel="noreferrer" class="btn btn-ghost">
-                LinkedIn ↗
-              </a>
-              <a id="cta-email" href="mailto:ashishr1997@gmail.com" class="sr-only">Email</a>
             </div>
           </div>
 
           <!-- KPI Bento Cluster -->
-          <aside class="metrics-grid" id="metrics-grid" aria-label="Career snapshot metrics"></aside>
-
-          <!-- Animated Data Architecture Pipeline Strip -->
-          <div class="bento-card pipeline-card spotlight-card reveal">
-            <div class="pipeline-head">
-              <span class="mono-label">END-TO-END LIFECYCLE</span>
-              <span class="pipeline-hint" id="hero-tagline">Data Engineering Lifecycle · Cloud Pipelines · Analytics &amp; Governance</span>
-            </div>
-            <div class="pipeline-svg-wrap" aria-label="Data pipeline flow from sources to ML and BI">
-              <svg class="pipeline-svg" viewBox="0 0 1000 92" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pipeline architecture flow diagram">
-                <defs>
-                  <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#2dd4bf" />
-                    <stop offset="50%" stop-color="#60a5fa" />
-                    <stop offset="100%" stop-color="#a78bfa" />
-                  </linearGradient>
-                  <filter id="glowDot" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <!-- Connector tracks -->
-                <path class="pipe-track" d="M 110 46 L 240 46 M 360 46 L 440 46 M 560 46 L 640 46 M 760 46 L 840 46" />
-                <path id="flow-path-main" class="pipe-stream" d="M 110 46 L 890 46" />
-
-                <!-- Moving data packets -->
-                <circle class="packet" r="4" filter="url(#glowDot)">
-                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M 110 46 L 890 46" />
-                </circle>
-                <circle class="packet packet-2" r="3.5" filter="url(#glowDot)">
-                  <animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M 110 46 L 890 46" />
-                </circle>
-                <circle class="packet packet-3" r="3" filter="url(#glowDot)">
-                  <animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" path="M 110 46 L 890 46" />
-                </circle>
-
-                <!-- Nodes -->
-                <g class="pipe-node" transform="translate(20, 18)">
-                  <rect width="140" height="56" rx="12" />
-                  <text x="70" y="25" class="pn-kicker">01 · INGEST</text>
-                  <text x="70" y="42" class="pn-title">APIs · CDC · DMS</text>
-                </g>
-                <g class="pipe-node" transform="translate(220, 18)">
-                  <rect width="145" height="56" rx="12" />
-                  <text x="72" y="25" class="pn-kicker">02 · ORCHESTRATE</text>
-                  <text x="72" y="42" class="pn-title">Dagster · Airflow</text>
-                </g>
-                <g class="pipe-node" transform="translate(425, 18)">
-                  <rect width="150" height="56" rx="12" />
-                  <text x="75" y="25" class="pn-kicker">03 · TRANSFORM</text>
-                  <text x="75" y="42" class="pn-title">dbt · PySpark · SQL</text>
-                </g>
-                <g class="pipe-node" transform="translate(635, 18)">
-                  <rect width="145" height="56" rx="12" />
-                  <text x="72" y="25" class="pn-kicker">04 · WAREHOUSE</text>
-                  <text x="72" y="42" class="pn-title">Redshift · BQ · CH</text>
-                </g>
-                <g class="pipe-node" transform="translate(835, 18)">
-                  <rect width="145" height="56" rx="12" />
-                  <text x="72" y="25" class="pn-kicker">05 · ACTIVATE</text>
-                  <text x="72" y="42" class="pn-title">ML · BI · Braze</text>
-                </g>
-              </svg>
-            </div>
-          </div>
+          <aside class="metrics-grid" id="metrics-grid" aria-label="Verified career snapshot metrics"></aside>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Career Flow DAG + View Switcher -->
+    <!-- Career DAG & Detailed Professional Experience -->
     <section id="career-flow" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Career Topology</p>
-            <h2>Career Flow Across Organizations</h2>
+            <p class="section-kicker">Career DAG &amp; Experience</p>
+            <h2>Career Progression Across Organizations</h2>
             <p class="section-subtitle">
-              Click any node in the progression DAG, filter by strength across companies, or switch to the 30-second Impact Bento.
+              Chronological data platform growth connecting organizations, core technologies, architectural ownership, and verified outcomes.
             </p>
           </div>
           <div class="section-controls">
@@ -233,9 +163,9 @@
           </div>
         </div>
 
-        <!-- Horizontal Connected Org DAG -->
+        <!-- Horizontal (Desktop) / Vertical (Mobile) Connected Career DAG -->
         <div class="flow-map-wrap reveal">
-          <div class="flow-map" id="flow-map" role="list" aria-label="Chronological organization flow"></div>
+          <div class="flow-map" id="flow-map" role="list" aria-label="Chronological career DAG"></div>
         </div>
 
         <!-- Cross-Org Theme Filter Bar -->
@@ -252,23 +182,30 @@
       </div>
     </section>
 
-    <!-- Cross-Org Contribution Matrix -->
+    <!-- Enhanced Cross-Org Contribution Matrix (Technologies + Capabilities) -->
     <section id="impact-matrix" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Signal Heatmap</p>
+            <p class="section-kicker">Hands-On Signal</p>
             <h2>Cross-Organization Contribution Matrix</h2>
             <p class="section-subtitle">
-              Click any capability cell to jump straight to that organization and inspect how the strength compounded over time.
+              Switch between exact technologies used at each organization and higher-level engineering capabilities. Click any cell to inspect that organization.
             </p>
           </div>
-          <div class="matrix-legend" aria-label="Contribution intensity legend">
-            <span><i class="dot lvl-0"></i> None</span>
-            <span><i class="dot lvl-1"></i> Contributed</span>
-            <span><i class="dot lvl-2"></i> Core Owner</span>
-            <span><i class="dot lvl-3"></i> Lead</span>
+          <div class="section-controls">
+            <div class="segmented" role="tablist" aria-label="Switch matrix view">
+              <button id="matrix-tech-btn" class="seg-btn is-active" type="button" role="tab" aria-selected="true">Technologies</button>
+              <button id="matrix-theme-btn" class="seg-btn" type="button" role="tab" aria-selected="false">Capabilities</button>
+            </div>
           </div>
+        </div>
+
+        <div class="matrix-legend-bar reveal" aria-label="Experience intensity legend">
+          <span><i class="dot lvl-0"></i> Not used</span>
+          <span><i class="dot lvl-1"></i> Exposure</span>
+          <span><i class="dot lvl-2"></i> Secondary</span>
+          <span><i class="dot lvl-3"></i> Primary Hands-On</span>
         </div>
 
         <div class="table-card reveal">
@@ -279,33 +216,80 @@
       </div>
     </section>
 
-    <!-- Proof of Work -->
+    <!-- Dedicated Architecture & Engineering Section -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Architecture &amp; Engineering</p>
+            <h2>System Design &amp; Technical Case Studies</h2>
+            <p class="section-subtitle">
+              Visual architectures grounded in implemented repositories alongside clearly labeled conceptual patterns and sanitized engineering memos.
+            </p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Select architecture diagram">
+            <button class="seg-btn is-active arch-tab" data-arch="medallion" type="button" role="tab" aria-selected="true">Medallion ELT</button>
+            <button class="seg-btn arch-tab" data-arch="terraform" type="button" role="tab" aria-selected="false">AWS IaC</button>
+            <button class="seg-btn arch-tab" data-arch="conceptual" type="button" role="tab" aria-selected="false">Streaming Example</button>
+          </div>
+        </div>
+
+        <div class="bento-card arch-card spotlight-card reveal">
+          <div class="arch-meta">
+            <div>
+              <span id="arch-badge" class="arch-badge is-implemented">Implemented · Flagship Repository</span>
+              <h3 id="arch-title">Marketing Attribution Medallion Pipeline (DuckDB + dbt + Dagster)</h3>
+              <p id="arch-desc"></p>
+            </div>
+            <a id="arch-link" href="https://github.com/ashishraj-eng/Data-Engineering/tree/main/projects/marketing_attribution" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+              View Source ↗
+            </a>
+          </div>
+          <div id="arch-diagram" class="arch-diagram-wrap"></div>
+        </div>
+
+        <!-- 3 Real Sanitized Case Studies -->
+        <div class="case-study-grid reveal" id="case-study-grid"></div>
+      </div>
+    </section>
+
+    <!-- Upgraded Proof of Work -->
     <section id="proof-of-work" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Public Artifacts</p>
+            <p class="section-kicker">Verified Public Repositories</p>
             <h2>Proof of Work</h2>
             <p class="section-subtitle">
-              Public repositories from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng</a> showcasing pipelines, automation, and engineering fundamentals.
+              CI-verified engineering artifacts from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng/Data-Engineering</a> — problem statement, architecture, decisions, and real source links.
             </p>
           </div>
         </div>
 
-        <div class="repo-grid" id="repo-grid"></div>
+        <div class="project-grid" id="project-grid"></div>
+
+        <div class="secondary-repos reveal">
+          <p class="mono-label">Earlier &amp; Supporting Public Repositories</p>
+          <div class="secondary-repo-row" id="secondary-repo-row"></div>
+        </div>
       </div>
     </section>
 
-    <!-- Core Technical Skills -->
+    <!-- Strengthened Technical Expertise (7 Structured Categories) -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Technical Breadth</p>
-            <h2>Core Stack &amp; Capabilities</h2>
+            <p class="section-kicker">Technical Expertise</p>
+            <h2>Stack Organized by Domain</h2>
             <p class="section-subtitle">
-              Production platforms, transformation tooling, and governance patterns across AWS, GCP, and Azure.
+              Honest distinction between daily production experience and secondary familiarity or exposure.
             </p>
+          </div>
+          <div class="skill-legend" aria-label="Proficiency legend">
+            <span><i class="pill-swatch is-prod"></i> Production</span>
+            <span><i class="pill-swatch is-familiar"></i> Familiarity</span>
+            <span><i class="pill-swatch is-exposure"></i> Exposure</span>
           </div>
         </div>
 
@@ -313,24 +297,30 @@
       </div>
     </section>
 
-    <!-- Credentials & Next Chapter -->
-    <section class="section">
-      <div class="container two-col">
-        <div class="bento-card info-card spotlight-card reveal">
-          <p class="section-kicker">Background</p>
-          <h3>Education &amp; Languages</h3>
-          <ul class="credentials-list" id="credentials-list"></ul>
+    <!-- Recruiter Conversion & Credentials -->
+    <section id="contact" class="section">
+      <div class="container conversion-grid">
+        <div class="bento-card conversion-card spotlight-card reveal">
+          <span class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Available for Global Teams
+          </span>
+          <h2 id="next-heading">Open to Senior Data Engineering Opportunities</h2>
+          <p id="next-description"></p>
+          <div class="pref-chips" id="next-preferences"></div>
+          <div class="next-actions">
+            <a id="footer-email" href="mailto:ashishr1997@gmail.com" class="btn btn-primary btn-sm">Email Ashish</a>
+            <button id="footer-copy-email" type="button" class="btn btn-secondary btn-sm">Copy Email</button>
+            <a id="footer-linkedin" href="https://www.linkedin.com/in/ashishraj97/" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">LinkedIn ↗</a>
+            <a id="footer-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">GitHub ↗</a>
+            <button id="footer-resume-btn" type="button" class="btn btn-ghost-bordered btn-sm">Download Resume</button>
+          </div>
         </div>
 
-        <div class="bento-card info-card next-card spotlight-card reveal">
-          <p class="section-kicker">Next Chapter</p>
-          <h3 id="next-heading">What I'm Looking For Next</h3>
-          <p id="next-description"></p>
-          <ul class="pref-list" id="next-preferences"></ul>
-          <div class="next-actions">
-            <a id="footer-email" href="mailto:ashishr1997@gmail.com" class="btn btn-primary btn-sm">Start a Conversation</a>
-            <a id="footer-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">View GitHub</a>
-          </div>
+        <div class="bento-card info-card spotlight-card reveal">
+          <p class="section-kicker">Education &amp; Languages</p>
+          <h3>Background</h3>
+          <ul class="credentials-list" id="credentials-list"></ul>
         </div>
       </div>
     </section>
@@ -338,8 +328,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p id="footer-copy">© 2027 Ashish Raj</p>
-      <p class="footer-note">Press <kbd>⌘K</kbd> anywhere to jump · Static HTML/CSS/JS</p>
+      <p id="footer-copy">© 2027 Ashish Raj · Senior Data Engineer</p>
+      <p class="footer-note">Press <kbd>⌘K</kbd> anywhere to jump · Static HTML/CSS/JS on GitHub Pages</p>
     </div>
   </footer>
 
@@ -376,7 +366,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="cmdk-input" type="text" placeholder="Jump to role, filter theme, copy email, open resume…" autocomplete="off" />
+        <input id="cmdk-input" type="text" placeholder="Jump to role, architecture, project, filter, or resume…" autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
@@ -386,7 +376,7 @@
   <!-- Toast Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/career.js?v=2027.3"></script>
-  <script src="app.js?v=2027.3"></script>
+  <script src="data/career.js?v=2027.4"></script>
+  <script src="app.js?v=2027.4"></script>
 </body>
 </html>

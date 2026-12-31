@@ -603,8 +603,8 @@
       },
       {
         group: "Views & Actions",
-        label: "Open 1-Page Resume PDF",
-        sub: "resume.pdf",
+        label: "Open Live Resume PDF",
+        sub: "Google Docs",
         action: () => {
           if (data.profile.resumePdfUrl) window.open(data.profile.resumePdfUrl, "_blank", "noopener");
           else window.print();

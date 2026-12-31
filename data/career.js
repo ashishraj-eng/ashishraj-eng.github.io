@@ -50,6 +50,19 @@ window.CAREER_DATA = {
     }
   ],
 
+  // Scannable 30-second "Impact Wins" Bento across all organizations
+  impactWins: [
+    { metric: "60 → <10m", label: "Reporting Latency", detail: "Snowflake → Redshift migration & QuickSight validation", org: "PropertyFinder", roleId: "propertyfinder-uae" },
+    { metric: "~41 hrs/wk", label: "Compute Reclaimed", detail: "Zero-downtime DDL tuning on top 10% TB-scale tables", org: "PropertyFinder", roleId: "propertyfinder-uae" },
+    { metric: "90%", label: "Faster BI Queries", detail: "Star & snowflake dimensional schemas for US rollout", org: "Accordion", roleId: "accordion-india" },
+    { metric: "200+", label: "Brands Unified", detail: "Multi-channel CRM, marketing & pricing ELT platform", org: "Razor Group", roleId: "razor-group" },
+    { metric: "80+", label: "ML Scoring Features", detail: "Intent & identity mapping (Snowplow, GA4, Firebase, Kochava)", org: "PropertyFinder", roleId: "propertyfinder-uae" },
+    { metric: "99.73%", label: "Data Reliability", detail: "Automated 3-sigma validation checks across pipelines", org: "Accordion", roleId: "accordion-india" },
+    { metric: "185", label: "Dead Assets Retired", detail: "data.ai decommission + 10-wk CEO dashboard gap caught", org: "PropertyFinder", roleId: "propertyfinder-uae" },
+    { metric: "40%", label: "Migration Efficiency", detail: "AWS DMS pipelines bridging Azure, MySQL & Redshift", org: "Accordion", roleId: "accordion-india" },
+    { metric: "22%", label: "Lead Gap Resolved", detail: "Cross-platform discrepancy & app install outage RCA", org: "PropertyFinder", roleId: "propertyfinder-uae" }
+  ],
+
   themes: [
     { id: "pipelines", label: "Data Pipelines & ELT" },
     { id: "cloud", label: "Cloud & Migrations" },

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Raj — Senior Data Engineer | Career Flow</title>
+  <meta name="description" content="Interactive career flow and cross-organization contribution portfolio for Ashish Raj, Senior Data Engineer (6+ years across AWS, GCP, Azure, dbt, Dagster, Airflow)." />
+  <meta property="og:title" content="Ashish Raj — Senior Data Engineer | Career Flow" />
+  <meta property="og:description" content="Explore Ashish Raj's career progression across PropertyFinder UAE, Razor Group GmbH, and Accordion India." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optional draft banner toggled via `showTemplateBanner` in data/career.js -->
+  <div id="template-banner" class="template-banner" hidden>
+    <div class="container template-banner__inner">
+      <span>
+        <strong>Draft Preview:</strong> Experience entries are editable placeholders in
+        <code>data/career.js</code>. GitHub links are already live from <code>@ashishraj-eng</code>.
+      </span>
+      <button id="dismiss-banner" class="banner-dismiss" type="button" aria-label="Dismiss preview notice">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <span class="brand-mark" id="brand-initials">YN</span>
+        <span class="brand-name" id="brand-name">Your Name</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#career-flow">Career Flow</a>
+        <a href="#impact-matrix">Cross-Org Impact</a>
+        <a href="#proof-of-work">Proof of Work</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="resume-action-btn" class="btn btn-primary btn-sm" type="button">
+          Resume PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / 30-Second Recruiter Snapshot -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="eyebrow" id="hero-tagline">Data Engineering · Cloud Pipelines · Automation</div>
+            <h1 class="hero-title" id="hero-name">Your Name</h1>
+            <p class="hero-role" id="hero-role">Senior Data Engineer</p>
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-meta" id="hero-meta"></div>
+
+            <div class="hero-ctas">
+              <a href="#career-flow" class="btn btn-primary">
+                Explore Career Flow
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a id="cta-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary">
+                GitHub
+              </a>
+              <a id="cta-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" class="btn btn-secondary">
+                LinkedIn
+              </a>
+              <a id="cta-email" href="mailto:your.email@example.com" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </div>
+
+          <aside class="metrics-grid" id="metrics-grid" aria-label="Career snapshot metrics"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Career Flow Map & Timeline -->
+    <section id="career-flow" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Interactive Progression</p>
+            <h2>Career Flow Across Organizations</h2>
+            <p class="section-subtitle">
+              Follow the progression left-to-right, filter by contribution theme, or click any role for the full Context → Action → Impact story.
+            </p>
+          </div>
+          <button id="clear-filters" class="btn btn-ghost btn-sm" type="button" hidden>
+            Reset filter
+          </button>
+        </div>
+
+        <!-- Horizontal Connected Org Flow -->
+        <div class="flow-map-wrap">
+          <div class="flow-map" id="flow-map" role="list" aria-label="Chronological organization flow"></div>
+        </div>
+
+        <!-- Cross-Org Theme Filter Bar -->
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter contributions by theme"></div>
+
+        <!-- Active Filter Status -->
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+
+        <!-- Detailed Connected Timeline -->
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Cross-Org Contribution Matrix -->
+    <section id="impact-matrix" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Pattern Recognition</p>
+            <h2>Cross-Organization Contribution Matrix</h2>
+            <p class="section-subtitle">
+              Click any cell to jump directly to that capability in the timeline and inspect how each strength compounded over time.
+            </p>
+          </div>
+          <div class="matrix-legend" aria-label="Contribution intensity legend">
+            <span><i class="dot lvl-0"></i> None</span>
+            <span><i class="dot lvl-1"></i> Contributed</span>
+            <span><i class="dot lvl-2"></i> Core Owner</span>
+            <span><i class="dot lvl-3"></i> Primary Lead</span>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="matrix-scroll">
+            <table class="matrix-table" id="matrix-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof of Work (Live Public GitHub Repos) -->
+    <section id="proof-of-work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Public Code &amp; Artifacts</p>
+            <h2>Proof of Work</h2>
+            <p class="section-subtitle">
+              Selected public repositories from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng</a> backing up pipeline, automation, and engineering skills.
+            </p>
+          </div>
+        </div>
+
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+    </section>
+
+    <!-- Core Technical Skills -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Technical Breadth</p>
+            <h2>Core Stack &amp; Capabilities</h2>
+            <p class="section-subtitle">
+              Tools, platforms, and governance practices applied in production across cloud ecosystems.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Credentials & Next Chapter -->
+    <section class="section">
+      <div class="container two-col">
+        <div class="info-card">
+          <p class="section-kicker">Background</p>
+          <h3>Education &amp; Certifications</h3>
+          <ul class="credentials-list" id="credentials-list"></ul>
+        </div>
+
+        <div class="info-card next-card">
+          <p class="section-kicker">Next Chapter</p>
+          <h3 id="next-heading">What I'm Looking For Next</h3>
+          <p id="next-description"></p>
+          <ul class="pref-list" id="next-preferences"></ul>
+          <div class="next-actions">
+            <a id="footer-email" href="mailto:your.email@example.com" class="btn btn-primary btn-sm">Start a Conversation</a>
+            <a id="footer-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">View GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 Your Name · Built for fast recruiter review</p>
+      <p class="footer-note">Powered by static HTML/CSS/JS · Ready for GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- Role Deep-Dive Slide-Over Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="role-drawer" class="role-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-org" id="drawer-org"></p>
+        <h3 id="drawer-title"></h3>
+        <p class="drawer-meta" id="drawer-meta"></p>
+      </div>
+      <button id="drawer-close" class="icon-btn" type="button" aria-label="Close details">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <button id="drawer-prev" class="btn btn-secondary btn-sm" type="button">← Previous Role</button>
+      <button id="drawer-next" class="btn btn-secondary btn-sm" type="button">Next Role →</button>
+    </div>
+  </aside>
+
+  <script src="data/career.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1896,3 +1896,671 @@ kbd {
     background: none !important;
   }
 }
+
+/* =====================================================================
+ * Upgrade Additions — Senior Data Engineer Positioning, Tech Matrix,
+ * Architecture Diagrams, Case Studies, Project Cards & Mobile DAG
+ * ===================================================================== */
+
+.hero-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-id-row .hero-role {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.hero-meta-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.hero-stack-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 24px;
+}
+
+.stack-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.btn-ghost-bordered {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-ghost-bordered:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+/* ---------- Enhanced Career DAG ---------- */
+.flow-node__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.flow-node__duration {
+  margin-top: 0;
+}
+
+.dag-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.dag-tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.tenure-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tag-more {
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+}
+
+/* ---------- Enhanced Contribution Matrix ---------- */
+.matrix-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.matrix-legend-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.th-dates {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.matrix-tech-name {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.matrix-tech-cat {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.matrix-cell-btn.lvl-cell-0 {
+  opacity: 0.45;
+}
+
+.matrix-cell-btn.lvl-cell-3 {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* ---------- Architecture & Case Studies ---------- */
+.arch-card {
+  padding: 28px 30px;
+}
+
+.arch-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.arch-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.arch-badge.is-implemented {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.arch-badge.is-conceptual {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="light"] .arch-badge.is-conceptual {
+  color: #b45309;
+}
+
+.arch-meta h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.arch-meta p {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.arch-diagram-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 12px 6px 6px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+  border: 1px solid var(--border);
+}
+
+.arch-svg {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  display: block;
+}
+
+.arch-svg .an {
+  fill: var(--surface-solid);
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+
+.arch-svg .an-accent {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.arch-svg .an-warn {
+  fill: color-mix(in srgb, var(--surface-solid) 88%, var(--accent));
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 3;
+}
+
+.arch-svg .arch-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+  opacity: 0.72;
+}
+
+.arch-svg .arch-line-branch {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+
+.arch-svg .ak {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--accent-text);
+  text-anchor: middle;
+}
+
+.arch-svg .at {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--text);
+  text-anchor: middle;
+}
+
+.arch-svg .as {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  fill: var(--text-secondary);
+  text-anchor: middle;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.case-study-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.case-study-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cs-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.case-study-card h4 {
+  margin: 8px 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.cs-theme {
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.cs-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-text);
+}
+
+/* ---------- Upgraded Proof of Work Project Cards ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.project-card.is-featured {
+  grid-column: span 2;
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--border));
+  background:
+    radial-gradient(520px 200px at 95% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%),
+    var(--surface);
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.project-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.project-cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.project-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+}
+
+.project-title a {
+  color: var(--text);
+}
+
+.project-title a:hover {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.project-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.project-card:not(.is-featured) .project-details {
+  grid-template-columns: 1fr;
+}
+
+.pd-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.project-details p,
+.project-details li {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.project-details ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.project-details li {
+  margin-bottom: 4px;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.secondary-repos {
+  margin-top: 22px;
+}
+
+.secondary-repos .mono-label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.secondary-repo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sec-repo-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+
+.sec-repo-chip:hover {
+  text-decoration: none;
+  border-color: var(--border-strong);
+}
+
+.sec-repo-chip strong {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-text);
+}
+
+.sec-repo-chip span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 7-Category Technical Expertise ---------- */
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.skill-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.pill-swatch.is-prod {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.pill-swatch.is-familiar {
+  background: var(--border);
+  border: 1px solid var(--border-strong);
+}
+
+.pill-swatch.is-exposure {
+  background: transparent;
+  border: 1px dashed var(--text-muted);
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.skill-card__head h3 {
+  margin: 0;
+}
+
+.skill-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.skill-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.skill-pill.is-prod {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.skill-pill.is-familiar {
+  color: var(--text-secondary);
+  background: var(--border);
+  border: 1px solid var(--border-strong);
+}
+
+.skill-pill.is-exposure {
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+}
+
+/* ---------- Conversion Section ---------- */
+.conversion-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  gap: 16px;
+}
+
+.conversion-card {
+  padding: 34px 36px;
+}
+
+.conversion-card h2 {
+  margin: 16px 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.conversion-card p {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+.pref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pref-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  background: var(--border);
+  border: 1px solid var(--border-strong);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- Mobile Career DAG (Vertical Flow) ---------- */
+@media (max-width: 960px) {
+  .case-study-grid,
+  .project-grid,
+  .secondary-repo-row,
+  .conversion-grid,
+  .project-details {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.is-featured {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .flow-map {
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .flow-node {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .flow-connector {
+    flex: 0 0 28px;
+    width: 100%;
+  }
+
+  .flow-connector::before {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+
+  .flow-connector::after {
+    animation: none;
+  }
+
+  .arch-card,
+  .conversion-card {
+    padding: 22px 20px;
+  }
+}

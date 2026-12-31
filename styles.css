@@ -911,20 +911,21 @@ kbd {
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 
 .filter-chip {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.79rem;
   font-weight: 500;
-  padding: 7px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
@@ -1036,14 +1037,44 @@ kbd {
   color: var(--text-secondary);
 }
 
+.role-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .role-scope {
   display: inline-block;
-  margin-top: 12px;
   font-size: 0.8rem;
   color: var(--text-secondary);
   background: var(--border);
   padding: 4px 11px;
   border-radius: 999px;
+}
+
+.match-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.match-count-pill.is-none {
+  color: var(--text-muted);
+  background: var(--border);
+  border-color: transparent;
+}
+
+.flow-node.is-dimmed,
+.impact-tile.is-dimmed {
+  opacity: 0.28;
+  filter: grayscale(0.4);
 }
 
 .progression-strip {
@@ -1077,6 +1108,33 @@ kbd {
 
 .role-highlights li {
   margin-bottom: 7px;
+  transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+.role-highlights li.is-bullet-match {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  margin-left: -18px;
+  padding: 7px 12px 7px 15px;
+  border-radius: 0 10px 10px 0;
+  list-style: none;
+}
+
+.role-highlights li.is-bullet-dim {
+  opacity: 0.3;
+  font-size: 0.87rem;
+}
+
+.tag-theme-active {
+  background: var(--accent);
+  color: #07080d;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+[data-theme="light"] .tag-theme-active {
+  color: #ffffff;
 }
 
 .role-footer {

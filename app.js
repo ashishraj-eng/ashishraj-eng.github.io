@@ -157,8 +157,10 @@
     el("flow-map").innerHTML = chrono
       .map((item, idx) => {
         const isActive = state.activeRoleId === item.id;
+        const themeMatch =
+          state.activeTheme === "all" || item.themes.includes(state.activeTheme);
         return `
-          <button type="button" class="flow-node spotlight-card ${isActive ? "is-active" : ""}" data-role-id="${esc(item.id)}" role="listitem">
+          <button type="button" class="flow-node spotlight-card ${isActive ? "is-active" : ""} ${themeMatch ? "" : "is-dimmed"}" data-role-id="${esc(item.id)}" role="listitem">
             <div class="flow-node__years">${esc(item.start)} → ${esc(item.end)}</div>
             <div class="flow-node__org">${esc(item.organization)}</div>
             <div class="flow-node__role">${esc(item.role)}</div>
@@ -201,10 +203,10 @@
 
     el("timeline").hidden = !isTimeline;
     el("impact-bento").hidden = isTimeline;
-    el("filter-bar").hidden = !isTimeline;
-    el("filter-status").hidden = !isTimeline;
-    if (!isTimeline) el("clear-filters").hidden = true;
-    else el("clear-filters").hidden = state.activeTheme === "all";
+    el("filter-bar").hidden = false;
+    el("filter-status").hidden = false;
+    el("clear-filters").hidden = state.activeTheme === "all";
+    renderStatus();
   }
 
   // ---------------- Theme Filters ----------------
@@ -225,34 +227,64 @@
     el("filter-bar").querySelectorAll(".filter-chip").forEach((chip) => {
       chip.addEventListener("click", () => setThemeFilter(chip.dataset.themeId));
     });
-    if (state.activeView === "timeline") {
-      el("clear-filters").hidden = state.activeTheme === "all";
-    }
+    el("clear-filters").hidden = state.activeTheme === "all";
   }
 
   function setThemeFilter(themeId) {
     state.activeTheme = themeId;
     renderFilters();
+    renderFlowMap();
     renderTimeline();
+    renderImpactWins();
+    renderStatus();
+  }
+
+  function renderStatus() {
+    const active = state.activeTheme;
+    const status = el("filter-status");
+    const label = themeLabelMap.get(active) || active;
+    if (state.activeView === "impact") {
+      const wins = data.impactWins || [];
+      const count = active === "all"
+        ? wins.length
+        : wins.filter((w) => !w.themes || w.themes.includes(active)).length;
+      status.textContent = active === "all"
+        ? `SHOWING ALL ${wins.length} VERIFIED IMPACT WINS`
+        : `FILTER: ${label.toUpperCase()} · ${count} / ${wins.length} MATCHING WINS`;
+      return;
+    }
+
+    if (active === "all") {
+      status.textContent = `SHOWING ${data.experience.length} / ${data.experience.length} ORGANIZATIONS · REVERSE CHRONOLOGICAL`;
+      return;
+    }
+
+    let totalBullets = 0;
+    let matchedOrgs = 0;
+    data.experience.forEach((item) => {
+      const bulletHits = item.highlights.filter((h) =>
+        typeof h === "string" ? item.themes.includes(active) : h.themes.includes(active)
+      ).length;
+      if (bulletHits > 0 || item.themes.includes(active)) matchedOrgs++;
+      totalBullets += bulletHits;
+    });
+    status.textContent = `FILTER: ${label.toUpperCase()} · ${totalBullets} CONTRIBUTIONS ACROSS ${matchedOrgs} / ${data.experience.length} ORGS`;
   }
 
   // ---------------- Detailed Timeline ----------------
   function renderTimeline() {
     const active = state.activeTheme;
-    const matches = data.experience.filter(
-      (item) => active === "all" || item.themes.includes(active)
-    );
-    const status = el("filter-status");
-    if (active === "all") {
-      status.textContent = `SHOWING ${data.experience.length} / ${data.experience.length} ORGANIZATIONS · REVERSE CHRONOLOGICAL`;
-    } else {
-      const label = themeLabelMap.get(active) || active;
-      status.textContent = `FILTER: ${label.toUpperCase()} · ${matches.length} / ${data.experience.length} MATCHING`;
-    }
 
     el("timeline").innerHTML = data.experience
       .map((item) => {
-        const isMatch = active === "all" || item.themes.includes(active);
+        const bullets = item.highlights.map((h) =>
+          typeof h === "string" ? { text: h, themes: item.themes } : h
+        );
+        const matchingBullets =
+          active === "all"
+            ? bullets
+            : bullets.filter((b) => b.themes.includes(active));
+        const isMatch = active === "all" || matchingBullets.length > 0;
         const progressionHtml =
           item.progression && item.progression.length > 1
             ? `<div class="progression-strip">
@@ -261,6 +293,21 @@
                   .join("")}
                </div>`
             : "";
+
+        const matchBadge =
+          active !== "all" && isMatch
+            ? `<span class="match-count-pill">${matchingBullets.length} of ${bullets.length} highlights match</span>`
+            : active !== "all"
+            ? `<span class="match-count-pill is-none">No direct highlights in this theme</span>`
+            : "";
+
+        const bulletsHtml = bullets
+          .map((b) => {
+            const bMatch = active === "all" || b.themes.includes(active);
+            const cls = active === "all" ? "" : bMatch ? "is-bullet-match" : "is-bullet-dim";
+            return `<li class="${cls}">${esc(b.text)}</li>`;
+          })
+          .join("");
 
         return `
           <article id="role-card-${esc(item.id)}" class="timeline-item spotlight-card ${isMatch ? "" : "is-dimmed"}">
@@ -275,18 +322,19 @@
               </div>
             </div>
 
-            ${item.scope ? `<div class="role-scope">${esc(item.scope)}</div>` : ""}
+            <div class="role-meta-row">
+              ${item.scope ? `<div class="role-scope">${esc(item.scope)}</div>` : ""}
+              ${matchBadge}
+            </div>
             ${progressionHtml}
 
             <p class="role-headline">${esc(item.headline)}</p>
-            <ul class="role-highlights">
-              ${item.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}
-            </ul>
+            <ul class="role-highlights">${bulletsHtml}</ul>
 
             <div class="role-footer">
               <div class="tag-row">
                 ${item.themes
-                  .map((tid) => `<span class="tag tag-theme">${esc(themeLabelMap.get(tid) || tid)}</span>`)
+                  .map((tid) => `<span class="tag ${tid === active ? "tag-theme-active" : "tag-theme"}">${esc(themeLabelMap.get(tid) || tid)}</span>`)
                   .join("")}
               </div>
               <button type="button" class="btn btn-secondary btn-sm open-drawer-btn" data-role-id="${esc(item.id)}">
@@ -304,19 +352,21 @@
 
   // ---------------- 30-Second Impact Wins Bento ----------------
   function renderImpactWins() {
+    const active = state.activeTheme;
     const wins = data.impactWins || [];
     el("impact-bento").innerHTML = wins
-      .map(
-        (w) => `
-        <button type="button" class="impact-tile spotlight-card" data-role-id="${esc(w.roleId)}">
+      .map((w) => {
+        const isMatch = active === "all" || (w.themes && w.themes.includes(active));
+        return `
+        <button type="button" class="impact-tile spotlight-card ${isMatch ? "" : "is-dimmed"}" data-role-id="${esc(w.roleId)}">
           <div>
             <div class="impact-tile__num">${esc(w.metric)}</div>
             <div class="impact-tile__label">${esc(w.label)}</div>
             <div class="impact-tile__detail">${esc(w.detail)}</div>
           </div>
           <div class="impact-tile__org">${esc(w.org)} · Open Story →</div>
-        </button>`
-      )
+        </button>`;
+      })
       .join("");
 
     el("impact-bento").querySelectorAll(".impact-tile").forEach((btn) => {
@@ -696,6 +746,7 @@
   renderFilters();
   renderTimeline();
   renderImpactWins();
+  renderStatus();
   renderMatrix();
   renderRepos();
   renderSkills();

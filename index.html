@@ -1,23 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashish Raj — Senior Data Engineer | Career Flow</title>
-  <meta name="description" content="Interactive career flow and cross-organization contribution portfolio for Ashish Raj, Senior Data Engineer (6+ years across AWS, GCP, Azure, dbt, Dagster, Airflow)." />
-  <meta property="og:title" content="Ashish Raj — Senior Data Engineer | Career Flow" />
-  <meta property="og:description" content="Explore Ashish Raj's career progression across PropertyFinder UAE, Razor Group GmbH, and Accordion India." />
+  <title>Ashish Raj — Senior Data Engineer</title>
+  <meta name="description" content="Interactive career flow, impact metrics, and cross-organization engineering portfolio for Ashish Raj (Senior Data Engineer)." />
+  <meta property="og:title" content="Ashish Raj — Senior Data Engineer" />
+  <meta property="og:description" content="6+ years scaling cloud data pipelines, dbt/Dagster/Airflow, and reliable analytics across PropertyFinder UAE, Razor Group GmbH, and Accordion India." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07080d" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll Reading Progress -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
   <!-- Optional draft banner toggled via `showTemplateBanner` in data/career.js -->
   <div id="template-banner" class="template-banner" hidden>
     <div class="container template-banner__inner">
@@ -31,128 +43,235 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
+  <!-- Floating Glass Pill Navigation -->
+  <header class="nav-shell">
+    <div class="nav-pill">
       <a href="#top" class="brand" id="brand-link">
-        <span class="brand-mark" id="brand-initials">YN</span>
-        <span class="brand-name" id="brand-name">Your Name</span>
+        <span class="brand-mark" id="brand-initials">AR</span>
+        <span class="brand-name" id="brand-name">Ashish Raj</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#career-flow">Career Flow</a>
-        <a href="#impact-matrix">Cross-Org Impact</a>
+        <a href="#career-flow">Career DAG</a>
+        <a href="#impact-matrix">Matrix</a>
         <a href="#proof-of-work">Proof of Work</a>
+        <a href="#skills">Stack</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="cmdk-trigger" class="cmdk-pill" type="button" aria-label="Open command palette">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle dark/light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
+
         <button id="resume-action-btn" class="btn btn-primary btn-sm" type="button">
           Resume PDF
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero / 30-Second Recruiter Snapshot -->
+    <!-- 2027 Asymmetric Bento Hero -->
     <section id="overview" class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-main">
-            <div class="eyebrow" id="hero-tagline">Data Engineering · Cloud Pipelines · Automation</div>
-            <h1 class="hero-title" id="hero-name">Your Name</h1>
+        <div class="bento-hero">
+          <!-- Main Intro Spotlight Card -->
+          <div class="bento-card hero-intro spotlight-card reveal">
+            <div class="hero-top-row">
+              <span class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="hero-availability">Open to new opportunities</span>
+              </span>
+              <span class="hero-location" id="hero-location">India · Remote / Open to Relocation</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span id="hero-name">Ashish Raj</span><br />
+              <span class="hero-accent-line">building <em>reliable</em> data systems.</span>
+            </h1>
+
             <p class="hero-role" id="hero-role">Senior Data Engineer</p>
             <p class="hero-summary" id="hero-summary"></p>
-
-            <div class="hero-meta" id="hero-meta"></div>
 
             <div class="hero-ctas">
               <a href="#career-flow" class="btn btn-primary">
                 Explore Career Flow
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
               </a>
-              <a id="cta-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary">
-                GitHub
+              <button id="copy-email-btn" class="btn btn-secondary" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                Copy Email
+              </button>
+              <a id="cta-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-ghost">
+                GitHub ↗
               </a>
-              <a id="cta-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" class="btn btn-secondary">
-                LinkedIn
+              <a id="cta-linkedin" href="https://www.linkedin.com/in/ashishraj97/" target="_blank" rel="noreferrer" class="btn btn-ghost">
+                LinkedIn ↗
               </a>
-              <a id="cta-email" href="mailto:your.email@example.com" class="btn btn-ghost">
-                Email
-              </a>
+              <a id="cta-email" href="mailto:ashishr1997@gmail.com" class="sr-only">Email</a>
             </div>
           </div>
 
+          <!-- KPI Bento Cluster -->
           <aside class="metrics-grid" id="metrics-grid" aria-label="Career snapshot metrics"></aside>
+
+          <!-- Animated Data Architecture Pipeline Strip -->
+          <div class="bento-card pipeline-card spotlight-card reveal">
+            <div class="pipeline-head">
+              <span class="mono-label">END-TO-END LIFECYCLE</span>
+              <span class="pipeline-hint" id="hero-tagline">Data Engineering Lifecycle · Cloud Pipelines · Analytics &amp; Governance</span>
+            </div>
+            <div class="pipeline-svg-wrap" aria-label="Data pipeline flow from sources to ML and BI">
+              <svg class="pipeline-svg" viewBox="0 0 1000 92" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pipeline architecture flow diagram">
+                <defs>
+                  <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2dd4bf" />
+                    <stop offset="50%" stop-color="#60a5fa" />
+                    <stop offset="100%" stop-color="#a78bfa" />
+                  </linearGradient>
+                  <filter id="glowDot" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                    <feMerge>
+                      <feMergeNode in="coloredBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Connector tracks -->
+                <path class="pipe-track" d="M 110 46 L 240 46 M 360 46 L 440 46 M 560 46 L 640 46 M 760 46 L 840 46" />
+                <path id="flow-path-main" class="pipe-stream" d="M 110 46 L 890 46" />
+
+                <!-- Moving data packets -->
+                <circle class="packet" r="4" filter="url(#glowDot)">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M 110 46 L 890 46" />
+                </circle>
+                <circle class="packet packet-2" r="3.5" filter="url(#glowDot)">
+                  <animateMotion dur="3.6s" begin="1.2s" repeatCount="indefinite" path="M 110 46 L 890 46" />
+                </circle>
+                <circle class="packet packet-3" r="3" filter="url(#glowDot)">
+                  <animateMotion dur="3.6s" begin="2.4s" repeatCount="indefinite" path="M 110 46 L 890 46" />
+                </circle>
+
+                <!-- Nodes -->
+                <g class="pipe-node" transform="translate(20, 18)">
+                  <rect width="140" height="56" rx="12" />
+                  <text x="70" y="25" class="pn-kicker">01 · INGEST</text>
+                  <text x="70" y="42" class="pn-title">APIs · CDC · DMS</text>
+                </g>
+                <g class="pipe-node" transform="translate(220, 18)">
+                  <rect width="145" height="56" rx="12" />
+                  <text x="72" y="25" class="pn-kicker">02 · ORCHESTRATE</text>
+                  <text x="72" y="42" class="pn-title">Dagster · Airflow</text>
+                </g>
+                <g class="pipe-node" transform="translate(425, 18)">
+                  <rect width="150" height="56" rx="12" />
+                  <text x="75" y="25" class="pn-kicker">03 · TRANSFORM</text>
+                  <text x="75" y="42" class="pn-title">dbt · PySpark · SQL</text>
+                </g>
+                <g class="pipe-node" transform="translate(635, 18)">
+                  <rect width="145" height="56" rx="12" />
+                  <text x="72" y="25" class="pn-kicker">04 · WAREHOUSE</text>
+                  <text x="72" y="42" class="pn-title">Redshift · BQ · CH</text>
+                </g>
+                <g class="pipe-node" transform="translate(835, 18)">
+                  <rect width="145" height="56" rx="12" />
+                  <text x="72" y="25" class="pn-kicker">05 · ACTIVATE</text>
+                  <text x="72" y="42" class="pn-title">ML · BI · Braze</text>
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Career Flow Map & Timeline -->
+    <!-- Interactive Career Flow DAG + View Switcher -->
     <section id="career-flow" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Interactive Progression</p>
+            <p class="section-kicker">Career Topology</p>
             <h2>Career Flow Across Organizations</h2>
             <p class="section-subtitle">
-              Follow the progression left-to-right, filter by contribution theme, or click any role for the full Context → Action → Impact story.
+              Click any node in the progression DAG, filter by strength across companies, or switch to the 30-second Impact Bento.
             </p>
           </div>
-          <button id="clear-filters" class="btn btn-ghost btn-sm" type="button" hidden>
-            Reset filter
-          </button>
+          <div class="section-controls">
+            <div class="segmented" role="tablist" aria-label="Switch experience view">
+              <button id="view-timeline-btn" class="seg-btn is-active" type="button" role="tab" aria-selected="true">Timeline</button>
+              <button id="view-impact-btn" class="seg-btn" type="button" role="tab" aria-selected="false">Impact Wins</button>
+            </div>
+            <button id="clear-filters" class="btn btn-ghost btn-sm" type="button" hidden>
+              Reset
+            </button>
+          </div>
         </div>
 
-        <!-- Horizontal Connected Org Flow -->
-        <div class="flow-map-wrap">
+        <!-- Horizontal Connected Org DAG -->
+        <div class="flow-map-wrap reveal">
           <div class="flow-map" id="flow-map" role="list" aria-label="Chronological organization flow"></div>
         </div>
 
         <!-- Cross-Org Theme Filter Bar -->
-        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter contributions by theme"></div>
+        <div class="filter-bar reveal" id="filter-bar" role="group" aria-label="Filter contributions by theme"></div>
 
         <!-- Active Filter Status -->
         <p class="filter-status" id="filter-status" aria-live="polite"></p>
 
-        <!-- Detailed Connected Timeline -->
+        <!-- Timeline View -->
         <div class="timeline" id="timeline"></div>
+
+        <!-- 30-Second Impact Wins Bento View -->
+        <div class="impact-bento" id="impact-bento" hidden></div>
       </div>
     </section>
 
     <!-- Cross-Org Contribution Matrix -->
-    <section id="impact-matrix" class="section section-alt">
+    <section id="impact-matrix" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Pattern Recognition</p>
+            <p class="section-kicker">Signal Heatmap</p>
             <h2>Cross-Organization Contribution Matrix</h2>
             <p class="section-subtitle">
-              Click any cell to jump directly to that capability in the timeline and inspect how each strength compounded over time.
+              Click any capability cell to jump straight to that organization and inspect how the strength compounded over time.
             </p>
           </div>
           <div class="matrix-legend" aria-label="Contribution intensity legend">
             <span><i class="dot lvl-0"></i> None</span>
             <span><i class="dot lvl-1"></i> Contributed</span>
             <span><i class="dot lvl-2"></i> Core Owner</span>
-            <span><i class="dot lvl-3"></i> Primary Lead</span>
+            <span><i class="dot lvl-3"></i> Lead</span>
           </div>
         </div>
 
-        <div class="table-card">
+        <div class="table-card reveal">
           <div class="matrix-scroll">
             <table class="matrix-table" id="matrix-table"></table>
           </div>
@@ -160,15 +279,15 @@
       </div>
     </section>
 
-    <!-- Proof of Work (Live Public GitHub Repos) -->
+    <!-- Proof of Work -->
     <section id="proof-of-work" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
-            <p class="section-kicker">Public Code &amp; Artifacts</p>
+            <p class="section-kicker">Public Artifacts</p>
             <h2>Proof of Work</h2>
             <p class="section-subtitle">
-              Selected public repositories from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng</a> backing up pipeline, automation, and engineering skills.
+              Public repositories from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng</a> showcasing pipelines, automation, and engineering fundamentals.
             </p>
           </div>
         </div>
@@ -178,14 +297,14 @@
     </section>
 
     <!-- Core Technical Skills -->
-    <section id="skills" class="section section-alt">
+    <section id="skills" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div>
             <p class="section-kicker">Technical Breadth</p>
             <h2>Core Stack &amp; Capabilities</h2>
             <p class="section-subtitle">
-              Tools, platforms, and governance practices applied in production across cloud ecosystems.
+              Production platforms, transformation tooling, and governance patterns across AWS, GCP, and Azure.
             </p>
           </div>
         </div>
@@ -197,19 +316,19 @@
     <!-- Credentials & Next Chapter -->
     <section class="section">
       <div class="container two-col">
-        <div class="info-card">
+        <div class="bento-card info-card spotlight-card reveal">
           <p class="section-kicker">Background</p>
-          <h3>Education &amp; Certifications</h3>
+          <h3>Education &amp; Languages</h3>
           <ul class="credentials-list" id="credentials-list"></ul>
         </div>
 
-        <div class="info-card next-card">
+        <div class="bento-card info-card next-card spotlight-card reveal">
           <p class="section-kicker">Next Chapter</p>
           <h3 id="next-heading">What I'm Looking For Next</h3>
           <p id="next-description"></p>
           <ul class="pref-list" id="next-preferences"></ul>
           <div class="next-actions">
-            <a id="footer-email" href="mailto:your.email@example.com" class="btn btn-primary btn-sm">Start a Conversation</a>
+            <a id="footer-email" href="mailto:ashishr1997@gmail.com" class="btn btn-primary btn-sm">Start a Conversation</a>
             <a id="footer-github" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">View GitHub</a>
           </div>
         </div>
@@ -219,8 +338,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p id="footer-copy">© 2026 Your Name · Built for fast recruiter review</p>
-      <p class="footer-note">Powered by static HTML/CSS/JS · Ready for GitHub Pages</p>
+      <p id="footer-copy">© 2027 Ashish Raj</p>
+      <p class="footer-note">Press <kbd>⌘K</kbd> anywhere to jump · Static HTML/CSS/JS</p>
     </div>
   </footer>
 
@@ -234,7 +353,7 @@
         <p class="drawer-meta" id="drawer-meta"></p>
       </div>
       <button id="drawer-close" class="icon-btn" type="button" aria-label="Close details">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18"></path>
           <path d="m6 6 12 12"></path>
         </svg>
@@ -248,6 +367,24 @@
       <button id="drawer-next" class="btn btn-secondary btn-sm" type="button">Next Role →</button>
     </div>
   </aside>
+
+  <!-- ⌘K Command Palette -->
+  <div id="cmdk-backdrop" class="cmdk-backdrop" hidden>
+    <div id="cmdk-modal" class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick navigation command palette">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="cmdk-input" type="text" placeholder="Jump to role, filter theme, copy email, open resume…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="data/career.js"></script>
   <script src="app.js"></script>

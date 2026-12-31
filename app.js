@@ -5,7 +5,9 @@
   const state = {
     activeTheme: "all",
     activeRoleId: null,
-    activeView: "timeline", // "timeline" | "impact"
+    activeView: "timeline",   // "timeline" | "impact"
+    matrixMode: "tech",       // "tech" | "theme"
+    activeArch: "medallion",  // "medallion" | "terraform" | "conceptual"
     cmdkIndex: 0
   };
 
@@ -16,7 +18,16 @@
     ));
 
   const themeLabelMap = new Map(data.themes.map((t) => [t.id, t.label]));
-  const repoMap = new Map(data.repositories.map((r) => [r.name, r]));
+
+  const ICONS = {
+    code: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+    cpu: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>`,
+    layers: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`,
+    cloud: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>`,
+    workflow: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>`,
+    "git-merge": `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>`,
+    terminal: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>`
+  };
 
   let toastTimer = null;
   function showToast(msg) {
@@ -24,23 +35,38 @@
     t.textContent = msg;
     t.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      t.hidden = true;
-    }, 2400);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 2400);
   }
 
-  // ---------------- Theme (Default: 2027 Obsidian Dark) ----------------
+  function openResume() {
+    if (data.profile.resumePdfUrl) {
+      window.open(data.profile.resumePdfUrl, "_blank", "noopener");
+    } else {
+      window.print();
+    }
+  }
+
+  function copyEmail() {
+    const email = data.profile.links.email.replace(/^mailto:/i, "");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(
+        () => showToast(`Copied ${email}`),
+        () => showToast(email)
+      );
+    } else {
+      showToast(email);
+    }
+  }
+
+  // ---------------- Theme ----------------
   function initTheme() {
     const saved = localStorage.getItem("portfolio-theme");
-    const initial = saved || "dark";
-    applyTheme(initial);
-
+    applyTheme(saved || "dark");
     el("theme-toggle").addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
       localStorage.setItem("portfolio-theme", next);
-      showToast(next === "dark" ? "Switched to dark mode" : "Switched to light mode");
+      showToast(next === "dark" ? "Dark mode" : "Light mode");
     });
   }
 
@@ -50,17 +76,7 @@
     if (meta) meta.setAttribute("content", theme === "dark" ? "#07080d" : "#f8f9fc");
   }
 
-  // ---------------- Draft Banner ----------------
-  function initBanner() {
-    const banner = el("template-banner");
-    if (!data.showTemplateBanner) return;
-    banner.hidden = false;
-    el("dismiss-banner").addEventListener("click", () => {
-      banner.hidden = true;
-    });
-  }
-
-  // ---------------- Scroll Progress & Reveal ----------------
+  // ---------------- Scroll Progress & Reveals ----------------
   function initScrollEffects() {
     const bar = el("scroll-progress");
     window.addEventListener("scroll", () => {
@@ -78,15 +94,15 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
-    document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+    document.querySelectorAll(".reveal").forEach((n) => observer.observe(n));
   }
 
-  // ---------------- Cursor Spotlight Cards ----------------
+  // ---------------- Cursor Spotlight ----------------
   function initSpotlights() {
     document.addEventListener("pointermove", (e) => {
-      const card = e.target.closest(".spotlight-card, .repo-card, .impact-tile, .metric-card");
+      const card = e.target.closest(".spotlight-card, .project-card, .impact-tile, .metric-card");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -94,37 +110,32 @@
     }, { passive: true });
   }
 
-  // ---------------- Profile & Bento Hero ----------------
+  // ---------------- Profile & Hero ----------------
   function renderProfile() {
     const p = data.profile;
-    document.title = `${p.name} — ${p.title}`;
-    el("brand-initials").textContent = p.initials || "AR";
+    document.title = `${p.name} — ${p.title} | Dubai & Remote Global`;
+    el("brand-initials").textContent = p.initials;
     el("brand-name").textContent = p.name;
     el("hero-availability").textContent = p.availability;
-    el("hero-location").textContent = p.location;
-    el("hero-name").textContent = p.name;
-    el("hero-role").textContent = p.title;
-    el("hero-tagline").textContent = p.tagline;
+    el("hero-identity").textContent = `${p.name} · ${p.title}`;
+    el("hero-exp").textContent = p.experienceLabel;
+    el("hero-location").textContent = `Based in ${p.location}`;
     el("hero-summary").textContent = p.summary;
 
-    el("cta-github").href = p.links.github;
-    el("cta-linkedin").href = p.links.linkedin;
-    el("cta-email").href = p.links.email;
-    el("pow-profile-link").href = p.links.github;
+    el("hero-stack-strip").innerHTML = p.coreStack
+      .map((item) => `<span class="stack-chip">${esc(item)}</span>`)
+      .join("");
+
+    el("resume-action-btn").addEventListener("click", openResume);
+    el("hero-resume-btn").addEventListener("click", openResume);
+    el("footer-resume-btn").addEventListener("click", openResume);
+    el("footer-copy-email").addEventListener("click", copyEmail);
+
+    el("pow-profile-link").href = `${p.links.github}/Data-Engineering`;
     el("footer-email").href = p.links.email;
+    el("footer-linkedin").href = p.links.linkedin;
     el("footer-github").href = p.links.github;
-    el("footer-copy").textContent = `© 2027 ${p.name} · Engineered for clarity & speed`;
-
-    const plainEmail = p.links.email.replace(/^mailto:/i, "");
-    el("copy-email-btn").addEventListener("click", () => copyEmail(plainEmail));
-
-    el("resume-action-btn").addEventListener("click", () => {
-      if (p.resumePdfUrl) {
-        window.open(p.resumePdfUrl, "_blank", "noopener");
-      } else {
-        window.print();
-      }
-    });
+    el("footer-copy").textContent = `© 2027 ${p.name} · Senior Data Engineer`;
 
     el("metrics-grid").innerHTML = data.metrics
       .map(
@@ -140,31 +151,30 @@
       .join("");
   }
 
-  function copyEmail(email) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(
-        () => showToast(`Copied ${email}`),
-        () => showToast(email)
-      );
-    } else {
-      showToast(email);
-    }
-  }
-
-  // ---------------- Horizontal Career Flow DAG ----------------
+  // ---------------- Career DAG ----------------
   function renderFlowMap() {
     const chrono = [...data.experience].reverse();
     el("flow-map").innerHTML = chrono
       .map((item, idx) => {
         const isActive = state.activeRoleId === item.id;
-        const themeMatch =
-          state.activeTheme === "all" || item.themes.includes(state.activeTheme);
+        const themeMatch = state.activeTheme === "all" || item.themes.includes(state.activeTheme);
+        const techHtml = (item.dagStack || [])
+          .map((t) => `<span class="dag-tech-pill">${esc(t)}</span>`)
+          .join("");
         return `
-          <button type="button" class="flow-node spotlight-card ${isActive ? "is-active" : ""} ${themeMatch ? "" : "is-dimmed"}" data-role-id="${esc(item.id)}" role="listitem">
-            <div class="flow-node__years">${esc(item.start)} → ${esc(item.end)}</div>
+          <button
+            type="button"
+            class="flow-node spotlight-card ${isActive ? "is-active" : ""} ${themeMatch ? "" : "is-dimmed"}"
+            data-role-id="${esc(item.id)}"
+            role="listitem"
+          >
+            <div class="flow-node__head">
+              <span class="flow-node__years">${esc(item.start)} → ${esc(item.end)}</span>
+              <span class="flow-node__duration">${esc(item.durationLabel)}</span>
+            </div>
             <div class="flow-node__org">${esc(item.organization)}</div>
             <div class="flow-node__role">${esc(item.role)}</div>
-            <span class="flow-node__duration">${esc(item.durationLabel)}</span>
+            <div class="dag-tech-row">${techHtml}</div>
           </button>
           ${idx < chrono.length - 1 ? `<div class="flow-connector" aria-hidden="true"></div>` : ""}
         `;
@@ -172,22 +182,23 @@
       .join("");
 
     el("flow-map").querySelectorAll(".flow-node").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const roleId = btn.dataset.roleId;
-        state.activeRoleId = roleId;
-        if (state.activeView !== "timeline") setView("timeline");
-        renderFlowMap();
-        const card = document.getElementById(`role-card-${roleId}`);
-        if (card) {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-          card.classList.add("is-highlighted");
-          setTimeout(() => card.classList.remove("is-highlighted"), 1600);
-        }
-      });
+      btn.addEventListener("click", () => focusRoleCard(btn.dataset.roleId));
     });
   }
 
-  // ---------------- View Switcher (Timeline vs Impact Wins) ----------------
+  function focusRoleCard(roleId) {
+    state.activeRoleId = roleId;
+    if (state.activeView !== "timeline") setView("timeline");
+    renderFlowMap();
+    const card = document.getElementById(`role-card-${roleId}`);
+    if (card) {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("is-highlighted");
+      setTimeout(() => card.classList.remove("is-highlighted"), 1600);
+    }
+  }
+
+  // ---------------- View Switcher ----------------
   function initViewSwitcher() {
     el("view-timeline-btn").addEventListener("click", () => setView("timeline"));
     el("view-impact-btn").addEventListener("click", () => setView("impact"));
@@ -200,16 +211,13 @@
     el("view-timeline-btn").setAttribute("aria-selected", String(isTimeline));
     el("view-impact-btn").classList.toggle("is-active", !isTimeline);
     el("view-impact-btn").setAttribute("aria-selected", String(!isTimeline));
-
     el("timeline").hidden = !isTimeline;
     el("impact-bento").hidden = isTimeline;
-    el("filter-bar").hidden = false;
-    el("filter-status").hidden = false;
     el("clear-filters").hidden = state.activeTheme === "all";
     renderStatus();
   }
 
-  // ---------------- Theme Filters ----------------
+  // ---------------- Filters & Status ----------------
   function renderFilters() {
     const chips = [{ id: "all", label: "All Contributions" }, ...data.themes];
     el("filter-bar").innerHTML = chips
@@ -245,9 +253,7 @@
     const label = themeLabelMap.get(active) || active;
     if (state.activeView === "impact") {
       const wins = data.impactWins || [];
-      const count = active === "all"
-        ? wins.length
-        : wins.filter((w) => !w.themes || w.themes.includes(active)).length;
+      const count = active === "all" ? wins.length : wins.filter((w) => w.themes.includes(active)).length;
       status.textContent = active === "all"
         ? `SHOWING ALL ${wins.length} VERIFIED IMPACT WINS`
         : `FILTER: ${label.toUpperCase()} · ${count} / ${wins.length} MATCHING WINS`;
@@ -262,44 +268,30 @@
     let totalBullets = 0;
     let matchedOrgs = 0;
     data.experience.forEach((item) => {
-      const bulletHits = item.highlights.filter((h) =>
-        typeof h === "string" ? item.themes.includes(active) : h.themes.includes(active)
-      ).length;
-      if (bulletHits > 0 || item.themes.includes(active)) matchedOrgs++;
-      totalBullets += bulletHits;
+      const hits = item.highlights.filter((h) => h.themes.includes(active)).length;
+      if (hits > 0) matchedOrgs++;
+      totalBullets += hits;
     });
-    status.textContent = `FILTER: ${label.toUpperCase()} · ${totalBullets} CONTRIBUTIONS ACROSS ${matchedOrgs} / ${data.experience.length} ORGS`;
+    status.textContent = `FILTER: ${label.toUpperCase()} · ${totalBullets} HIGHLIGHTS ACROSS ${matchedOrgs} / ${data.experience.length} ORGS`;
   }
 
-  // ---------------- Detailed Timeline ----------------
+  // ---------------- Timeline ----------------
   function renderTimeline() {
     const active = state.activeTheme;
-
     el("timeline").innerHTML = data.experience
       .map((item) => {
-        const bullets = item.highlights.map((h) =>
-          typeof h === "string" ? { text: h, themes: item.themes } : h
-        );
-        const matchingBullets =
-          active === "all"
-            ? bullets
-            : bullets.filter((b) => b.themes.includes(active));
-        const isMatch = active === "all" || matchingBullets.length > 0;
-        const progressionHtml =
-          item.progression && item.progression.length > 1
-            ? `<div class="progression-strip">
-                ${item.progression
-                  .map((p) => `<span class="progression-badge">${esc(p.role)} · ${esc(p.period)}</span>`)
-                  .join("")}
-               </div>`
-            : "";
+        const bullets = item.highlights;
+        const matching = active === "all" ? bullets : bullets.filter((b) => b.themes.includes(active));
+        const isMatch = active === "all" || matching.length > 0;
+        const tenureBadges = (item.keyTenure || [])
+          .map((k) => `<span class="tenure-pill">${esc(k)}</span>`)
+          .join("");
 
-        const matchBadge =
-          active !== "all" && isMatch
-            ? `<span class="match-count-pill">${matchingBullets.length} of ${bullets.length} highlights match</span>`
-            : active !== "all"
-            ? `<span class="match-count-pill is-none">No direct highlights in this theme</span>`
-            : "";
+        const matchBadge = active === "all"
+          ? ""
+          : isMatch
+          ? `<span class="match-count-pill">${matching.length} of ${bullets.length} match</span>`
+          : `<span class="match-count-pill is-none">No direct highlights</span>`;
 
         const bulletsHtml = bullets
           .map((b) => {
@@ -323,22 +315,20 @@
             </div>
 
             <div class="role-meta-row">
-              ${item.scope ? `<div class="role-scope">${esc(item.scope)}</div>` : ""}
+              ${tenureBadges}
               ${matchBadge}
             </div>
-            ${progressionHtml}
 
             <p class="role-headline">${esc(item.headline)}</p>
             <ul class="role-highlights">${bulletsHtml}</ul>
 
             <div class="role-footer">
               <div class="tag-row">
-                ${item.themes
-                  .map((tid) => `<span class="tag ${tid === active ? "tag-theme-active" : "tag-theme"}">${esc(themeLabelMap.get(tid) || tid)}</span>`)
-                  .join("")}
+                ${(item.stack || []).slice(0, 8).map((s) => `<span class="tag">${esc(s)}</span>`).join("")}
+                ${item.stack && item.stack.length > 8 ? `<span class="tag tag-more">+${item.stack.length - 8} more</span>` : ""}
               </div>
               <button type="button" class="btn btn-secondary btn-sm open-drawer-btn" data-role-id="${esc(item.id)}">
-                Case Study →
+                Architecture &amp; Story →
               </button>
             </div>
           </article>`;
@@ -350,13 +340,12 @@
     });
   }
 
-  // ---------------- 30-Second Impact Wins Bento ----------------
+  // ---------------- Impact Wins Bento ----------------
   function renderImpactWins() {
     const active = state.activeTheme;
-    const wins = data.impactWins || [];
-    el("impact-bento").innerHTML = wins
+    el("impact-bento").innerHTML = data.impactWins
       .map((w) => {
-        const isMatch = active === "all" || (w.themes && w.themes.includes(active));
+        const isMatch = active === "all" || w.themes.includes(active);
         return `
         <button type="button" class="impact-tile spotlight-card ${isMatch ? "" : "is-dimmed"}" data-role-id="${esc(w.roleId)}">
           <div>
@@ -374,26 +363,77 @@
     });
   }
 
-  // ---------------- Cross-Org Matrix ----------------
+  // ---------------- Contribution Matrix (Tech & Capabilities) ----------------
+  function initMatrixToggle() {
+    el("matrix-tech-btn").addEventListener("click", () => {
+      state.matrixMode = "tech";
+      el("matrix-tech-btn").classList.add("is-active");
+      el("matrix-tech-btn").setAttribute("aria-selected", "true");
+      el("matrix-theme-btn").classList.remove("is-active");
+      el("matrix-theme-btn").setAttribute("aria-selected", "false");
+      renderMatrix();
+    });
+    el("matrix-theme-btn").addEventListener("click", () => {
+      state.matrixMode = "theme";
+      el("matrix-theme-btn").classList.add("is-active");
+      el("matrix-theme-btn").setAttribute("aria-selected", "true");
+      el("matrix-tech-btn").classList.remove("is-active");
+      el("matrix-tech-btn").setAttribute("aria-selected", "false");
+      renderMatrix();
+    });
+  }
+
   function renderMatrix() {
     const chrono = [...data.experience].reverse();
-    const strengthNames = ["None", "Contributed", "Owner", "Lead"];
+    const strengthNames = ["—", "Exposure", "Secondary", "Primary"];
 
     const thead = `
       <thead>
         <tr>
-          <th>Capability / Theme</th>
+          <th>${state.matrixMode === "tech" ? "Technology / Platform" : "Engineering Capability"}</th>
           ${chrono
             .map(
               (org) =>
-                `<th>${esc(org.shortName || org.organization)}<br><small style="font-weight:400;color:var(--text-muted)">${esc(org.start)}–${esc(org.end)}</small></th>`
+                `<th>${esc(org.shortName)}<br><small class="th-dates">${esc(org.start)}–${esc(org.end)}</small></th>`
             )
             .join("")}
         </tr>
       </thead>`;
 
-    const tbody = `
-      <tbody>
+    let tbody = "";
+    if (state.matrixMode === "tech") {
+      tbody = `<tbody>
+        ${data.techMatrix.rows
+          .map(
+            (row) => `
+          <tr>
+            <td>
+              <span class="matrix-tech-name">${esc(row.name)}</span>
+              <span class="matrix-tech-cat">${esc(row.category)}</span>
+            </td>
+            ${chrono
+              .map((org) => {
+                const lvl = row.levels[org.id] || 0;
+                return `
+                <td>
+                  <button
+                    type="button"
+                    class="matrix-cell-btn lvl-cell-${lvl}"
+                    data-role-id="${esc(org.id)}"
+                    title="${esc(row.name)} at ${esc(org.organization)}: ${strengthNames[lvl]}"
+                  >
+                    <span class="strength-bars s-${lvl}" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>${strengthNames[lvl]}</span>
+                  </button>
+                </td>`;
+              })
+              .join("")}
+          </tr>`
+          )
+          .join("")}
+      </tbody>`;
+    } else {
+      tbody = `<tbody>
         ${data.themes
           .map(
             (theme) => `
@@ -403,87 +443,215 @@
               .map((org) => {
                 const lvl = (org.themeStrength && org.themeStrength[theme.id]) || 0;
                 return `
-                  <td>
-                    <button
-                      type="button"
-                      class="matrix-cell-btn"
-                      data-theme-id="${esc(theme.id)}"
-                      data-role-id="${esc(org.id)}"
-                      title="${esc(theme.label)} at ${esc(org.organization)}: ${strengthNames[lvl]}"
-                    >
-                      <span class="strength-bars s-${lvl}" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>${strengthNames[lvl]}</span>
-                    </button>
-                  </td>`;
+                <td>
+                  <button
+                    type="button"
+                    class="matrix-cell-btn lvl-cell-${lvl}"
+                    data-theme-id="${esc(theme.id)}"
+                    data-role-id="${esc(org.id)}"
+                    title="${esc(theme.label)} at ${esc(org.organization)}: ${strengthNames[lvl]}"
+                  >
+                    <span class="strength-bars s-${lvl}" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>${strengthNames[lvl]}</span>
+                  </button>
+                </td>`;
               })
               .join("")}
           </tr>`
           )
           .join("")}
       </tbody>`;
+    }
 
     el("matrix-table").innerHTML = thead + tbody;
     el("matrix-table").querySelectorAll(".matrix-cell-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const { themeId, roleId } = btn.dataset;
-        setView("timeline");
-        setThemeFilter(themeId);
-        const card = document.getElementById(`role-card-${roleId}`);
-        if (card) {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-          card.classList.add("is-highlighted");
-          setTimeout(() => card.classList.remove("is-highlighted"), 1600);
-        }
+        if (themeId) setThemeFilter(themeId);
+        focusRoleCard(roleId);
       });
     });
   }
 
-  // ---------------- Proof of Work ----------------
-  function renderRepos() {
-    el("repo-grid").innerHTML = data.repositories
+  // ---------------- Dedicated Architecture Diagrams ----------------
+  const ARCH_DEFS = {
+    medallion: {
+      badge: "Implemented · Flagship Repository",
+      badgeClass: "is-implemented",
+      title: "Marketing Attribution Medallion Pipeline (DuckDB + dbt + Dagster)",
+      desc: "Actual architecture implemented in projects/marketing_attribution/ with edge SHA-256 PII hashing, dead-letter isolation, blocking 3-sigma/freshness quality gates, incremental + SCD2 modeling, and CI idempotency tests.",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/projects/marketing_attribution",
+      svg: `
+        <svg class="arch-svg" viewBox="0 0 980 210" role="img" aria-label="Medallion ELT pipeline diagram">
+          <defs>
+            <linearGradient id="ag1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2dd4bf"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+          <path class="arch-line" d="M165 80 H210 M375 80 H420 M585 80 H630 M795 80 H825" />
+          <path class="arch-line-branch" d="M292 120 V158 H330" />
+          <path class="arch-line-branch" d="M502 120 V158 H540" />
+          <g transform="translate(15,40)"><rect class="an" width="150" height="80" rx="14"/><text x="75" y="28" class="ak">SOURCES</text><text x="75" y="48" class="at">Ad Spend · Web</text><text x="75" y="64" class="as">CRM Leads</text></g>
+          <g transform="translate(210,40)"><rect class="an an-accent" width="165" height="80" rx="14"/><text x="82" y="28" class="ak">EDGE INGEST</text><text x="82" y="48" class="at">Validate · SHA-256</text><text x="82" y="64" class="as">Zero Raw PII</text></g>
+          <g transform="translate(330,140)"><rect class="an an-warn" width="145" height="44" rx="10"/><text x="72" y="27" class="as">Dead-Letter JSONL</text></g>
+          <g transform="translate(420,40)"><rect class="an" width="165" height="80" rx="14"/><text x="82" y="28" class="ak">QUALITY GATE</text><text x="82" y="48" class="at">Dagster Blocking</text><text x="82" y="64" class="as">3-Sigma · Freshness</text></g>
+          <g transform="translate(540,140)"><rect class="an an-warn" width="150" height="44" rx="10"/><text x="75" y="27" class="as">Alert &amp; On-Call Runbook</text></g>
+          <g transform="translate(630,40)"><rect class="an an-accent" width="165" height="80" rx="14"/><text x="82" y="28" class="ak">DBT 1.10+ · SILVER</text><text x="82" y="48" class="at">Incremental · SCD2</text><text x="82" y="64" class="as">Contracts &amp; Unit Tests</text></g>
+          <g transform="translate(825,40)"><rect class="an" width="140" height="80" rx="14"/><text x="70" y="28" class="ak">GOLD MARTS</text><text x="70" y="48" class="at">CPL · CVR · ROAS</text><text x="70" y="64" class="as">BI Ready</text></g>
+        </svg>`
+    },
+    terraform: {
+      badge: "Implemented · Terraform IaC Module",
+      badgeClass: "is-implemented",
+      title: "AWS Medallion Lakehouse Reference Infrastructure (Terraform)",
+      desc: "Validated Terraform module in infra/ defining encrypted medallion S3 buckets with lifecycle rules, Glue Data Catalog, a 10 GiB scan-capped Athena workgroup, and least-privilege IAM.",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/infra",
+      svg: `
+        <svg class="arch-svg" viewBox="0 0 980 210" role="img" aria-label="AWS Terraform lakehouse architecture diagram">
+          <path class="arch-line" d="M225 75 H285 M455 75 H515 M685 75 H745" />
+          <path class="arch-line-branch" d="M370 115 V150 M600 115 V150" />
+          <g transform="translate(35,35)"><rect class="an" width="190" height="80" rx="14"/><text x="95" y="28" class="ak">TERRAFORM IAC</text><text x="95" y="48" class="at">infra/main.tf</text><text x="95" y="64" class="as">fmt &amp; validate in CI</text></g>
+          <g transform="translate(285,35)"><rect class="an an-accent" width="170" height="80" rx="14"/><text x="85" y="28" class="ak">S3 MEDALLION</text><text x="85" y="48" class="at">raw / silver / curated</text><text x="85" y="64" class="as">AES-256 · Versioned</text></g>
+          <g transform="translate(515,35)"><rect class="an" width="170" height="80" rx="14"/><text x="85" y="28" class="ak">GLUE CATALOG</text><text x="85" y="48" class="at">Schema Registry</text><text x="85" y="64" class="as">&lt;proj&gt;_&lt;env&gt;_analytics</text></g>
+          <g transform="translate(745,35)"><rect class="an an-accent" width="195" height="80" rx="14"/><text x="97" y="28" class="ak">ATHENA WORKGROUP</text><text x="97" y="48" class="at">10 GiB Scan Guard</text><text x="97" y="64" class="as">Encrypted Results</text></g>
+          <g transform="translate(285,148)"><rect class="an an-warn" width="170" height="42" rx="10"/><text x="85" y="26" class="as">GLACIER_IR @ 90d</text></g>
+          <g transform="translate(515,148)"><rect class="an an-warn" width="170" height="42" rx="10"/><text x="85" y="26" class="as">Least-Privilege IAM</text></g>
+        </svg>`
+    },
+    conceptual: {
+      badge: "Conceptual Architecture Example (Not a Specific Repo)",
+      badgeClass: "is-conceptual",
+      title: "Unified Batch & Streaming Lakehouse Pattern",
+      desc: "Illustrative blueprint synthesizing patterns from my production and lakehouse background (Bronze/Silver/Gold, CDC + batch ingestion, Delta Lake / Iceberg exposure, orchestration, governance, and analytics serving).",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/docs/case_studies",
+      svg: `
+        <svg class="arch-svg" viewBox="0 0 980 215" role="img" aria-label="Conceptual batch and streaming lakehouse pattern">
+          <path class="arch-line" d="M185 60 H255 M185 135 H255 M425 98 H475 M675 98 H735" />
+          <g transform="translate(25,28)"><rect class="an" width="160" height="62" rx="12"/><text x="80" y="24" class="ak">STREAMING</text><text x="80" y="44" class="at">Events · CDC</text></g>
+          <g transform="translate(25,105)"><rect class="an" width="160" height="62" rx="12"/><text x="80" y="24" class="ak">BATCH</text><text x="80" y="44" class="at">APIs · DB Exports</text></g>
+          <g transform="translate(255,48)"><rect class="an an-accent" width="170" height="98" rx="14"/><text x="85" y="28" class="ak">INGEST &amp; COMPUTE</text><text x="85" y="50" class="at">Spark / PySpark</text><text x="85" y="68" class="as">Airflow · Dagster</text><text x="85" y="84" class="as">DQ &amp; PII Controls</text></g>
+          <g transform="translate(475,38)"><rect class="an an-accent" width="200" height="118" rx="14"/><text x="100" y="26" class="ak">LAKEHOUSE STORAGE</text><text x="100" y="50" class="at">Bronze → Silver → Gold</text><text x="100" y="72" class="as">Delta Lake / Parquet</text><text x="100" y="90" class="as">Iceberg (conceptual/exp.)</text><text x="100" y="106" class="as">Lineage &amp; Contracts</text></g>
+          <g transform="translate(735,48)"><rect class="an" width="215" height="98" rx="14"/><text x="107" y="28" class="ak">SERVING &amp; CONSUMPTION</text><text x="107" y="50" class="at">Snowflake · Redshift · BQ</text><text x="107" y="70" class="as">BI Dashboards · ML</text><text x="107" y="86" class="as">Reverse ETL / CRM</text></g>
+        </svg>`
+    }
+  };
+
+  function initArchitecture() {
+    document.querySelectorAll(".arch-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeArch = btn.dataset.arch;
+        document.querySelectorAll(".arch-tab").forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        renderArchitecture();
+      });
+    });
+    renderArchitecture();
+
+    el("case-study-grid").innerHTML = data.caseStudies
       .map(
-        (repo) => `
-        <article class="repo-card spotlight-card reveal ${repo.featured ? "is-featured" : ""}">
-          <div class="repo-top">
-            <span class="repo-category">${esc(repo.category)}</span>
-            <span class="repo-lang">${esc(repo.language)}</span>
+        (cs) => `
+        <a class="case-study-card spotlight-card" href="${esc(cs.url)}" target="_blank" rel="noreferrer">
+          <span class="cs-num">CASE STUDY ${esc(cs.num)}</span>
+          <h4>${esc(cs.title)}</h4>
+          <p class="cs-theme">${esc(cs.theme)}</p>
+          <span class="cs-link">Read Memo on GitHub ↗</span>
+        </a>`
+      )
+      .join("");
+  }
+
+  function renderArchitecture() {
+    const def = ARCH_DEFS[state.activeArch];
+    const badge = el("arch-badge");
+    badge.textContent = def.badge;
+    badge.className = `arch-badge ${def.badgeClass}`;
+    el("arch-title").textContent = def.title;
+    el("arch-desc").textContent = def.desc;
+    el("arch-link").href = def.url;
+    el("arch-diagram").innerHTML = def.svg;
+  }
+
+  // ---------------- Proof of Work ----------------
+  function renderProjects() {
+    el("project-grid").innerHTML = data.projects
+      .map(
+        (p) => `
+        <article class="project-card spotlight-card reveal ${p.featured ? "is-featured" : ""}">
+          <div class="project-head">
+            <span class="project-badge">${esc(p.badge)}</span>
+            <span class="project-cat">${esc(p.category)}</span>
           </div>
-          <h3 class="repo-title">
-            <a href="${esc(repo.url)}" target="_blank" rel="noreferrer">${esc(repo.name)}</a>
+          <h3 class="project-title">
+            <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer">${esc(p.title)}</a>
           </h3>
-          <p class="repo-desc">${esc(repo.description)}</p>
-          <div class="repo-bottom">
-            <div class="tag-row">
-              ${repo.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+
+          <div class="project-details">
+            <div><span class="pd-label">Problem</span><p>${esc(p.problem)}</p></div>
+            <div><span class="pd-label">Architecture</span><p>${esc(p.architecture)}</p></div>
+            <div>
+              <span class="pd-label">Key Engineering Decisions</span>
+              <ul>${p.decisions.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
             </div>
-            <a href="${esc(repo.url)}" target="_blank" rel="noreferrer" class="btn btn-ghost btn-sm">
-              View Repo ↗
+            <div><span class="pd-label">Verified Outcome</span><p>${esc(p.impact)}</p></div>
+          </div>
+
+          <div class="project-footer">
+            <div class="tag-row">
+              ${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}
+            </div>
+            <a href="${esc(p.repoUrl)}" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+              View Code ↗
             </a>
           </div>
         </article>`
       )
       .join("");
+
+    el("secondary-repo-row").innerHTML = data.secondaryRepos
+      .map(
+        (r) => `
+        <a href="${esc(r.url)}" target="_blank" rel="noreferrer" class="sec-repo-chip">
+          <strong>${esc(r.name)}</strong>
+          <span>${esc(r.language)} — ${esc(r.description)}</span>
+        </a>`
+      )
+      .join("");
   }
 
-  // ---------------- Skills ----------------
+  // ---------------- Technical Expertise (7 Categories) ----------------
   function renderSkills() {
-    const grid = el("skills-grid");
-    if (!grid || !data.skills) return;
-    grid.innerHTML = data.skills
+    el("skills-grid").innerHTML = data.skillCategories
       .map(
-        (group) => `
+        (cat) => `
         <div class="skill-card spotlight-card reveal">
-          <h3>${esc(group.category)}</h3>
+          <div class="skill-card__head">
+            <span class="skill-icon">${ICONS[cat.icon] || ICONS.code}</span>
+            <h3>${esc(cat.category)}</h3>
+          </div>
           <div class="tag-row">
-            ${group.items.map((item) => `<span class="tag">${esc(item)}</span>`).join("")}
+            ${cat.items
+              .map(
+                (i) =>
+                  `<span class="skill-pill is-${esc(i.level)}" title="${esc(i.level === "prod" ? "Production experience" : i.level === "familiar" ? "Working familiarity" : "Exposure")}">${esc(i.name)}</span>`
+              )
+              .join("")}
           </div>
         </div>`
       )
       .join("");
   }
 
-  // ---------------- Credentials & Next Chapter ----------------
+  // ---------------- Conversion & Credentials ----------------
   function renderFooterSections() {
+    el("next-heading").textContent = data.nextChapter.heading;
+    el("next-description").textContent = data.nextChapter.description;
+    el("next-preferences").innerHTML = data.nextChapter.preferences
+      .map((p) => `<span class="pref-chip">${esc(p)}</span>`)
+      .join("");
+
     el("credentials-list").innerHTML = data.credentials
       .map(
         (c) => `
@@ -493,19 +661,12 @@
         </li>`
       )
       .join("");
-
-    el("next-heading").textContent = data.nextChapter.heading;
-    el("next-description").textContent = data.nextChapter.description;
-    el("next-preferences").innerHTML = data.nextChapter.preferences
-      .map((p) => `<li>${esc(p)}</li>`)
-      .join("");
   }
 
-  // ---------------- Role Detail Slide-Over Drawer ----------------
+  // ---------------- Role Drawer ----------------
   function openDrawer(roleId) {
     const idx = data.experience.findIndex((r) => r.id === roleId);
     if (idx === -1) return;
-
     const item = data.experience[idx];
     state.activeRoleId = roleId;
     renderFlowMap();
@@ -514,51 +675,18 @@
     el("drawer-title").textContent = item.role;
     el("drawer-meta").textContent = `${item.start} – ${item.end} (${item.durationLabel}) · ${item.location}`;
 
-    const relatedHtml =
-      item.relatedRepos && item.relatedRepos.length
-        ? `<div class="story-block">
-            <h4>Related Proof of Work</h4>
-            <div class="tag-row">
-              ${item.relatedRepos
-                .map((name) => {
-                  const r = repoMap.get(name);
-                  return r
-                    ? `<a href="${esc(r.url)}" target="_blank" rel="noreferrer" class="tag tag-theme">${esc(r.name)} ↗</a>`
-                    : `<span class="tag">${esc(name)}</span>`;
-                })
-                .join("")}
-            </div>
-          </div>`
-        : "";
-
     el("drawer-body").innerHTML = `
-      <div class="story-block">
-        <h4>Context</h4>
-        <p>${esc(item.story.context)}</p>
-      </div>
-      <div class="story-block">
-        <h4>What I Drove</h4>
-        <ul>${item.story.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
-      </div>
-      <div class="story-block">
-        <h4>Measurable Impact</h4>
-        <ul>${item.story.impact.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
-      </div>
-      <div class="story-block">
-        <h4>Technologies &amp; Tools</h4>
-        <div class="tag-row">
-          ${item.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}
-        </div>
-      </div>
-      ${relatedHtml}
+      <div class="story-block"><h4>Context</h4><p>${esc(item.story.context)}</p></div>
+      <div class="story-block"><h4>Architectural Contributions</h4><ul>${item.story.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
+      <div class="story-block"><h4>Measurable Impact</h4><ul>${item.story.impact.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      <div class="story-block"><h4>Technologies</h4><div class="tag-row">${item.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div></div>
+      <div class="story-block"><h4>Related Repositories</h4><div class="tag-row">${item.relatedRepos.map((n) => `<a href="https://github.com/ashishraj-eng/${esc(n)}" target="_blank" rel="noreferrer" class="tag tag-theme">${esc(n)} ↗</a>`).join("")}</div></div>
     `;
 
-    const prevBtn = el("drawer-prev");
-    const nextBtn = el("drawer-next");
-    prevBtn.disabled = idx >= data.experience.length - 1;
-    nextBtn.disabled = idx <= 0;
-    prevBtn.onclick = () => openDrawer(data.experience[idx + 1].id);
-    nextBtn.onclick = () => openDrawer(data.experience[idx - 1].id);
+    el("drawer-prev").disabled = idx >= data.experience.length - 1;
+    el("drawer-next").disabled = idx <= 0;
+    el("drawer-prev").onclick = () => openDrawer(data.experience[idx + 1].id);
+    el("drawer-next").onclick = () => openDrawer(data.experience[idx - 1].id);
 
     el("drawer-backdrop").hidden = false;
     el("role-drawer").hidden = false;
@@ -574,68 +702,60 @@
 
   // ---------------- ⌘K Command Palette ----------------
   function buildCommands() {
-    const email = data.profile.links.email.replace(/^mailto:/i, "");
-    const cmds = [
+    return [
       ...data.experience.map((r) => ({
         group: "Career Stories",
         label: r.organization,
         sub: r.role,
         action: () => openDrawer(r.id)
       })),
+      ...data.projects.map((p) => ({
+        group: "Projects",
+        label: p.title,
+        sub: "GitHub",
+        action: () => window.open(p.repoUrl, "_blank", "noopener")
+      })),
+      {
+        group: "Sections",
+        label: "Architecture & Case Studies",
+        sub: "#architecture",
+        action: () => el("architecture").scrollIntoView({ behavior: "smooth" })
+      },
+      {
+        group: "Sections",
+        label: "Contribution Matrix (Tech × Org)",
+        sub: "#impact-matrix",
+        action: () => el("impact-matrix").scrollIntoView({ behavior: "smooth" })
+      },
+      {
+        group: "Actions",
+        label: "Download Live Resume PDF",
+        sub: "Google Docs",
+        action: openResume
+      },
+      {
+        group: "Actions",
+        label: "Copy Email Address",
+        sub: data.profile.links.email.replace(/^mailto:/i, ""),
+        action: copyEmail
+      },
+      {
+        group: "Actions",
+        label: "Toggle Dark / Light Theme",
+        sub: "Appearance",
+        action: () => el("theme-toggle").click()
+      },
       ...data.themes.map((t) => ({
-        group: "Filter Capabilities",
+        group: "Filter Timeline",
         label: `Filter: ${t.label}`,
-        sub: "Timeline",
+        sub: "Career",
         action: () => {
           setView("timeline");
           setThemeFilter(t.id);
           el("career-flow").scrollIntoView({ behavior: "smooth" });
         }
-      })),
-      {
-        group: "Views & Actions",
-        label: "Switch to Impact Wins Bento",
-        sub: "30s scan",
-        action: () => {
-          setView("impact");
-          el("career-flow").scrollIntoView({ behavior: "smooth" });
-        }
-      },
-      {
-        group: "Views & Actions",
-        label: "Open Live Resume PDF",
-        sub: "Google Docs",
-        action: () => {
-          if (data.profile.resumePdfUrl) window.open(data.profile.resumePdfUrl, "_blank", "noopener");
-          else window.print();
-        }
-      },
-      {
-        group: "Views & Actions",
-        label: "Copy Email Address",
-        sub: email,
-        action: () => copyEmail(email)
-      },
-      {
-        group: "Views & Actions",
-        label: "Toggle Dark / Light Theme",
-        sub: "Appearance",
-        action: () => el("theme-toggle").click()
-      },
-      {
-        group: "Links",
-        label: "GitHub Profile",
-        sub: "@ashishraj-eng",
-        action: () => window.open(data.profile.links.github, "_blank", "noopener")
-      },
-      {
-        group: "Links",
-        label: "LinkedIn Profile",
-        sub: "ashishraj97",
-        action: () => window.open(data.profile.links.linkedin, "_blank", "noopener")
-      }
+      }))
     ];
-    return cmds;
   }
 
   let allCommands = [];
@@ -660,12 +780,10 @@
       (c) => !q || c.label.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
     );
     if (state.cmdkIndex >= filteredCommands.length) state.cmdkIndex = 0;
-
     if (!filteredCommands.length) {
       el("cmdk-list").innerHTML = `<div class="cmdk-group">No matching commands</div>`;
       return;
     }
-
     let lastGroup = "";
     el("cmdk-list").innerHTML = filteredCommands
       .map((cmd, idx) => {
@@ -677,7 +795,6 @@
         </button>`;
       })
       .join("");
-
     el("cmdk-list").querySelectorAll(".cmdk-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         const c = filteredCommands[Number(btn.dataset.idx)];
@@ -691,7 +808,6 @@
     el("drawer-close").addEventListener("click", closeDrawer);
     el("drawer-backdrop").addEventListener("click", closeDrawer);
     el("clear-filters").addEventListener("click", () => setThemeFilter("all"));
-
     el("cmdk-trigger").addEventListener("click", openCmdk);
     el("cmdk-backdrop").addEventListener("click", (e) => {
       if (e.target === el("cmdk-backdrop")) closeCmdk();
@@ -700,7 +816,6 @@
       state.cmdkIndex = 0;
       renderCmdkList(e.target.value);
     });
-
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -708,11 +823,9 @@
         else closeCmdk();
         return;
       }
-
       if (!el("cmdk-backdrop").hidden) {
-        if (e.key === "Escape") {
-          closeCmdk();
-        } else if (e.key === "ArrowDown") {
+        if (e.key === "Escape") closeCmdk();
+        else if (e.key === "ArrowDown") {
           e.preventDefault();
           state.cmdkIndex = (state.cmdkIndex + 1) % Math.max(1, filteredCommands.length);
           renderCmdkList(el("cmdk-input").value);
@@ -728,7 +841,6 @@
         }
         return;
       }
-
       if (!el("role-drawer").hidden) {
         if (e.key === "Escape") closeDrawer();
         else if (e.key === "ArrowLeft" && !el("drawer-prev").disabled) el("drawer-prev").click();
@@ -739,7 +851,6 @@
 
   // ---------------- Boot ----------------
   initTheme();
-  initBanner();
   renderProfile();
   renderFlowMap();
   initViewSwitcher();
@@ -747,8 +858,10 @@
   renderTimeline();
   renderImpactWins();
   renderStatus();
+  initMatrixToggle();
   renderMatrix();
-  renderRepos();
+  initArchitecture();
+  renderProjects();
   renderSkills();
   renderFooterSections();
   initInteractiveControls();

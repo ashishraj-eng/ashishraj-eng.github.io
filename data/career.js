@@ -1,9 +1,10 @@
 /* =====================================================================
  * Career Flow Portfolio Data — Ashish Raj (@ashishraj-eng)
  * ---------------------------------------------------------------------
- * Populated from Google Drive resumes (primary: Ashish_Raj_Resume,
- * updated Dec 30, 2026; cross-checked with Master CV - Data Engineer,
- * Data Scientist, and Forward Deployed Engineer versions).
+ * Single source of truth grounded strictly in:
+ *  - Google Drive resumes (primary: Ashish_Raj_Resume, Dec 2026)
+ *  - Verified experience details confirmed by Ashish Raj
+ *  - Live public GitHub repo: github.com/ashishraj-eng/Data-Engineering
  * ===================================================================== */
 
 window.CAREER_DATA = {
@@ -14,12 +15,32 @@ window.CAREER_DATA = {
     initials: "AR",
     handle: "@ashishraj-eng",
     title: "Senior Data Engineer",
-    tagline: "Data Engineering Lifecycle · Cloud Pipelines · Analytics & Governance",
+    headline:
+      "Building scalable data platforms, modern lakehouse architectures and reliable cloud-native data systems.",
+    experienceLabel: "6 Years Experience",
+    tagline:
+      "Python · Advanced SQL · Spark / Databricks · Delta Lake · Snowflake · AWS / GCP · dbt · Airflow / Dagster",
     summary:
-      "Engineer with 6+ years of experience scaling data pipelines using PySpark, Databricks, dbt, and dimensional warehouses across AWS, GCP, and Azure. Currently at PropertyFinder UAE, I own core MENA B2C marketing and identity-resolution data streams end to end—partnering with stakeholders, app/web teams, and data scientists to ship reliable, compliant datasets.",
-    location: "India · Remote / Open to Relocation",
-    availability: "Open to new opportunities",
-    resumePdfUrl: "https://docs.google.com/document/d/1CzyKwb_CD4qEJBpkWlyZmdt2OIpL02D7f6_jJtyvVU4/export?format=pdf",
+      "Senior Data Engineer with 6 years of hands-on experience designing production ETL/ELT pipelines, lakehouse architectures, and dimensional warehouses across AWS, GCP, and Azure. Currently owning MENA B2C marketing, attribution, and cloud data systems at PropertyFinder UAE—focused on scalability, data quality, and measurable reliability.",
+    location: "India",
+    availability: "Open to Dubai, UAE Relocation & Remote-First Global Roles",
+    coreStack: [
+      "Python",
+      "SQL",
+      "Spark / PySpark",
+      "Databricks",
+      "Delta Lake",
+      "Snowflake",
+      "Apache Iceberg",
+      "AWS",
+      "GCP",
+      "Airflow",
+      "Dagster",
+      "dbt",
+      "Terraform"
+    ],
+    resumePdfUrl:
+      "https://docs.google.com/document/d/1CzyKwb_CD4qEJBpkWlyZmdt2OIpL02D7f6_jJtyvVU4/export?format=pdf",
     links: {
       github: "https://github.com/ashishraj-eng",
       linkedin: "https://www.linkedin.com/in/ashishraj97/",
@@ -29,14 +50,9 @@ window.CAREER_DATA = {
 
   metrics: [
     {
-      value: "6+ yrs",
-      label: "Data Engineering Lifecycle",
-      hint: "AWS, GCP, Azure & modern ELT"
-    },
-    {
-      value: "90%",
-      label: "Faster BI Queries",
-      hint: "Star & snowflake schema design"
+      value: "6 yrs",
+      label: "Data Engineering",
+      hint: "AWS, GCP, Azure & lakehouse"
     },
     {
       value: "~41 hrs/wk",
@@ -44,29 +60,96 @@ window.CAREER_DATA = {
       hint: "Zero-downtime DDL tuning"
     },
     {
+      value: "90%",
+      label: "Faster BI Queries",
+      hint: "Star & snowflake schemas"
+    },
+    {
       value: "100+",
       label: "Incidents Root-Caused",
-      hint: "Marketing & attribution pipelines"
+      hint: "Attribution & reliability"
     }
   ],
 
-  // Scannable 30-second "Impact Wins" Bento across all organizations
   impactWins: [
-    { metric: "60 → <10m", label: "Reporting Latency", detail: "Snowflake → Redshift migration & QuickSight validation", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["cloud", "warehousing"] },
-    { metric: "~41 hrs/wk", label: "Compute Reclaimed", detail: "Zero-downtime DDL tuning on top 10% TB-scale tables", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["warehousing", "cloud"] },
-    { metric: "90%", label: "Faster BI Queries", detail: "Star & snowflake dimensional schemas for US rollout", org: "Accordion", roleId: "accordion-india", themes: ["warehousing", "pipelines"] },
-    { metric: "200+", label: "Brands Unified", detail: "Multi-channel CRM, marketing & pricing ELT platform", org: "Razor Group", roleId: "razor-group", themes: ["pipelines", "cloud", "warehousing"] },
-    { metric: "80+", label: "ML Scoring Features", detail: "Intent & identity mapping (Snowplow, GA4, Firebase, Kochava)", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["analytics-ml", "pipelines"] },
-    { metric: "99.73%", label: "Data Reliability", detail: "Automated 3-sigma validation checks across pipelines", org: "Accordion", roleId: "accordion-india", themes: ["governance"] },
-    { metric: "185", label: "Dead Assets Retired", detail: "data.ai decommission + 10-wk CEO dashboard gap caught", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["governance", "leadership", "pipelines"] },
-    { metric: "40%", label: "Migration Efficiency", detail: "AWS DMS pipelines bridging Azure, MySQL & Redshift", org: "Accordion", roleId: "accordion-india", themes: ["cloud", "pipelines"] },
-    { metric: "22%", label: "Lead Gap Resolved", detail: "Cross-platform discrepancy & app install outage RCA", org: "PropertyFinder", roleId: "propertyfinder-uae", themes: ["governance", "analytics-ml"] }
+    {
+      metric: "60 → <10m",
+      label: "Reporting Latency",
+      detail: "Snowflake → Redshift migration & QuickSight validation",
+      org: "PropertyFinder",
+      roleId: "propertyfinder-uae",
+      themes: ["cloud", "warehousing"]
+    },
+    {
+      metric: "~41 hrs/wk",
+      label: "Compute Reclaimed",
+      detail: "Zero-downtime DDL tuning on top 10% TB-scale tables",
+      org: "PropertyFinder",
+      roleId: "propertyfinder-uae",
+      themes: ["warehousing", "cloud"]
+    },
+    {
+      metric: "90%",
+      label: "Faster BI Queries",
+      detail: "Star & snowflake dimensional schemas for US rollout",
+      org: "Accordion",
+      roleId: "accordion-india",
+      themes: ["warehousing", "pipelines"]
+    },
+    {
+      metric: "200+",
+      label: "Brands Unified",
+      detail: "Multi-channel CRM, marketing & pricing ELT platform",
+      org: "Razor Group",
+      roleId: "razor-group",
+      themes: ["pipelines", "cloud", "warehousing"]
+    },
+    {
+      metric: "80+",
+      label: "ML Scoring Features",
+      detail: "Intent & identity mapping (Snowplow, GA4, Firebase, Kochava)",
+      org: "PropertyFinder",
+      roleId: "propertyfinder-uae",
+      themes: ["analytics-ml", "pipelines"]
+    },
+    {
+      metric: "99.73%",
+      label: "Data Reliability",
+      detail: "Automated 3-sigma validation checks across pipelines",
+      org: "Accordion",
+      roleId: "accordion-india",
+      themes: ["governance"]
+    },
+    {
+      metric: "185",
+      label: "Dead Assets Retired",
+      detail: "data.ai decommission + 10-wk CEO dashboard gap caught",
+      org: "PropertyFinder",
+      roleId: "propertyfinder-uae",
+      themes: ["governance", "leadership", "pipelines"]
+    },
+    {
+      metric: "40%",
+      label: "Migration Efficiency",
+      detail: "AWS DMS pipelines bridging Azure, MySQL & Redshift",
+      org: "Accordion",
+      roleId: "accordion-india",
+      themes: ["cloud", "pipelines"]
+    },
+    {
+      metric: "22%",
+      label: "Lead Gap Resolved",
+      detail: "Cross-platform discrepancy & app install outage RCA",
+      org: "PropertyFinder",
+      roleId: "propertyfinder-uae",
+      themes: ["governance", "analytics-ml"]
+    }
   ],
 
   themes: [
     { id: "pipelines", label: "Data Pipelines & ELT" },
     { id: "cloud", label: "Cloud & Migrations" },
-    { id: "warehousing", label: "Modeling & Optimization" },
+    { id: "warehousing", label: "Lakehouse & Warehousing" },
     { id: "governance", label: "Data Quality & Governance" },
     { id: "analytics-ml", label: "Analytics & ML Features" },
     { id: "leadership", label: "Stakeholders & Leadership" }
@@ -84,9 +167,23 @@ window.CAREER_DATA = {
       durationLabel: "2+ yrs",
       role: "Senior Software Engineer, Data Engineering",
       scope: "B2C marketing, attribution & identity-resolution streams across MENA markets",
+      dagStack: ["Snowflake (2+ yrs)", "GCP", "AWS Redshift", "Dagster", "dbt", "Iceberg (exp.)"],
+      keyTenure: [
+        "2+ yrs Snowflake",
+        "GCP Data Pipelines",
+        "Apache Iceberg Exposure"
+      ],
       headline:
-        "Owned B2C marketing and attribution data end to end—cutting reporting latency from 60 to under 10 minutes, reclaiming ~41 compute-hours/week, and powering ML lead scoring.",
+        "Owned B2C marketing, Snowflake/GCP pipelines, and attribution data end to end—cutting reporting latency from 60 to under 10 minutes, reclaiming ~41 compute-hours/week, and powering ML lead scoring.",
       highlights: [
+        {
+          text: "Worked 2+ years with Snowflake and AWS Redshift, migrating backend datasets from Snowflake to Redshift and validating QuickSight against Tableau—cutting reporting latency from 60 to under 10 minutes prior to executive sign-off.",
+          themes: ["cloud", "warehousing", "leadership"]
+        },
+        {
+          text: "Built GCP-based cross-cloud ingestion pipelines for Google Search Console across GCC markets (BigQuery exports, Cloud Functions, Cloud Storage, S3 auto-copy) and gained exposure to Apache Iceberg table formats.",
+          themes: ["pipelines", "cloud", "warehousing"]
+        },
         {
           text: "Internalized third-party B2C marketing pipelines across MENA into Dagster, Athena, and Redshift, completing cross-region infrastructure migration to Singapore.",
           themes: ["pipelines", "cloud"]
@@ -94,10 +191,6 @@ window.CAREER_DATA = {
         {
           text: "Diagnosed I/O bottlenecks across double-digit TB production schemas (top 10% highest-volume tables) and applied zero-downtime distribution/sort-key DDL changes, reclaiming ~41 compute-hours/week (~2,450 min/wk).",
           themes: ["warehousing", "cloud"]
-        },
-        {
-          text: "Migrated backend datasets from Snowflake to Redshift and validated QuickSight against Tableau—cutting reporting latency from 60 to under 10 minutes prior to executive sign-off.",
-          themes: ["cloud", "warehousing", "leadership"]
         },
         {
           text: "Built 80+ dbt features spanning consumer intent/behavior signals and cross-source identity mapping (Firebase, GA4, Kochava, Snowplow) feeding revenue-driving ML lead-scoring models.",
@@ -128,7 +221,8 @@ window.CAREER_DATA = {
         context:
           "Took end-to-end ownership of PropertyFinder UAE's core B2C marketing and attribution data streams across UAE, Egypt, and GCC markets—addressing compute inefficiency, third-party dependencies, cross-platform lead discrepancies, and executive dashboard trust.",
         actions: [
-          "Built a cross-cloud GCP → AWS ingestion pipeline for Google Search Console across GCC markets (BigQuery exports, Cloud Functions, Cloud Storage, S3 auto-copy) modeled with location hierarchies.",
+          "Operated Snowflake datasets for 2+ years and led backend dataset migration from Snowflake to Redshift with QuickSight vs. Tableau parity validation.",
+          "Engineered GCP → AWS pipelines for Google Search Console across GCC markets (BigQuery exports, Cloud Functions, Cloud Storage, S3 auto-copy) modeled with location hierarchies; gained exposure to Apache Iceberg table patterns.",
           "Extended Braze with contract lifecycle data to unblock a company-wide Renewals OKR, and delivered market-aware lead-journey analytics into ClickHouse for real-time lead-to-renewal visibility.",
           "Led decommissioning of data.ai ingestion post-Sensor Tower migration—removing 185 dead assets, 7 jobs, and 7 schedules—while uncovering a silent 10-week data-freshness gap across 5 dashboards, including the CEO dashboard.",
           "Standardized incident response with automated freshness monitoring, ownership routing, 8 layered dbt unit and generic tests, and an on-call triage runbook."
@@ -143,14 +237,16 @@ window.CAREER_DATA = {
       stack: [
         "Python",
         "SQL",
-        "DBT",
+        "dbt",
         "Dagster",
+        "Snowflake",
         "AWS Redshift",
         "AWS S3",
         "Athena",
-        "Snowflake",
         "GCP BigQuery",
         "Cloud Functions",
+        "Cloud Storage",
+        "Apache Iceberg (Exposure)",
         "ClickHouse",
         "Fivetran",
         "Braze",
@@ -176,6 +272,12 @@ window.CAREER_DATA = {
       durationLabel: "1 yr 5 mos",
       role: "Senior Data Engineer",
       scope: "Multi-channel cloud warehouse & ELT platform supporting 200+ global e-commerce brands",
+      dagStack: ["Python", "SQL", "Delta Lake", "ELT", "Lineage", "NLP"],
+      keyTenure: [
+        "200+ Global Brands",
+        "Enterprise Data Lineage",
+        "Automated NLP Pipeline"
+      ],
       headline:
         "Scaled cloud warehouse architecture, enterprise data lineage, and automated review-sentiment pipelines across 200+ global e-commerce brands.",
       highlights: [
@@ -246,9 +348,19 @@ window.CAREER_DATA = {
       durationLabel: "2 yrs 11 mos",
       role: "Data & IT Consultant",
       scope: "Client engagements: CorePower Yoga US, AT&T, VORYS, Transplace, Function of Beauty",
+      dagStack: ["Databricks (2+ yrs)", "PySpark", "Delta Lake", "Airflow", "AWS DMS", "Redshift"],
+      keyTenure: [
+        "2+ yrs Databricks & Delta Lake",
+        "PySpark & Apache Spark",
+        "Lakehouse Development"
+      ],
       headline:
-        "Delivered terabyte-scale cloud migrations, Airflow orchestration, PySpark tuning, and dimensional schemas—accelerating BI query performance by 90% and achieving 99.73% reliability.",
+        "2+ years building Databricks lakehouse workflows (PySpark, Spark, Delta Lake), cloud migrations, and dimensional schemas—accelerating BI query performance by 90% and achieving 99.73% reliability.",
       highlights: [
+        {
+          text: "Delivered 2+ years of Databricks data engineering and lakehouse development using Apache Spark, PySpark, and Delta Lake across multi-cloud client engagements.",
+          themes: ["warehousing", "pipelines", "cloud"]
+        },
         {
           text: "Led a team of 2 engineers over a 3-month engagement to design and deploy end-to-end pipelines for CorePower Yoga US, enabling real-time marketing analytics and user engagement tracking.",
           themes: ["leadership", "pipelines"]
@@ -284,8 +396,9 @@ window.CAREER_DATA = {
       ],
       story: {
         context:
-          "Multi-industry consulting role delivering production pipelines and analytics foundations for enterprise clients spanning telecom (AT&T), legal (VORYS), logistics (Transplace), D2C beauty (Function of Beauty), fitness (CorePower Yoga US), and education.",
+          "Multi-industry consulting role spanning 2+ years of Databricks, Spark, and Delta Lake lakehouse development alongside cloud migrations and BI foundations for telecom (AT&T), legal (VORYS), logistics (Transplace), D2C beauty (Function of Beauty), fitness (CorePower Yoga US), and education clients.",
         actions: [
+          "Built Databricks ETL and Delta Lake lakehouse pipelines with Apache Spark and PySpark across enterprise AWS and Azure environments.",
           "Recommended and deployed large-scale migration pipelines using AWS DMS across Azure, MySQL, Databricks, and Redshift for JSON/XML API feeds and relational sources.",
           "Optimized PySpark jobs, SQL queries, and storage partitioning for real-time logistics tracking and delivered BI-ready data marts.",
           "Orchestrated interdependent batch workflows in Apache Airflow and built star/snowflake schemas for executive BI workloads.",
@@ -301,8 +414,10 @@ window.CAREER_DATA = {
       stack: [
         "Python",
         "SQL",
+        "Apache Spark",
         "PySpark",
         "Databricks",
+        "Delta Lake",
         "Apache Airflow",
         "AWS DMS",
         "AWS Redshift",
@@ -313,73 +428,232 @@ window.CAREER_DATA = {
         "Jira",
         "Git"
       ],
-      relatedRepos: ["Data-Engineering", "Powershell-Development", "Django_devProjects"]
+      relatedRepos: ["Data-Engineering", "Powershell-Development"]
     }
   ],
 
-  skills: [
+  // Technology × Organization matrix (0 = none, 1 = exposure, 2 = secondary, 3 = primary hands-on)
+  techMatrix: {
+    legend: [
+      { lvl: 0, label: "Not used" },
+      { lvl: 1, label: "Exposure" },
+      { lvl: 2, label: "Secondary" },
+      { lvl: 3, label: "Primary" }
+    ],
+    rows: [
+      { name: "Python & SQL", category: "Programming", levels: { "accordion-india": 3, "razor-group": 3, "propertyfinder-uae": 3 } },
+      { name: "Apache Spark / PySpark", category: "Big Data", levels: { "accordion-india": 3, "razor-group": 1, "propertyfinder-uae": 1 } },
+      { name: "Databricks", category: "Big Data", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 0 } },
+      { name: "Delta Lake", category: "Lakehouse", levels: { "accordion-india": 3, "razor-group": 2, "propertyfinder-uae": 0 } },
+      { name: "Snowflake", category: "Warehouse", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
+      { name: "AWS Redshift", category: "Warehouse", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 3 } },
+      { name: "Apache Iceberg", category: "Lakehouse", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 1 } },
+      { name: "AWS (S3, Athena, DMS, Lambda)", category: "Cloud", levels: { "accordion-india": 3, "razor-group": 2, "propertyfinder-uae": 3 } },
+      { name: "GCP (BigQuery, GCS, Functions)", category: "Cloud", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
+      { name: "Azure", category: "Cloud", levels: { "accordion-india": 2, "razor-group": 0, "propertyfinder-uae": 0 } },
+      { name: "Apache Airflow", category: "Orchestration", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 1 } },
+      { name: "Dagster", category: "Orchestration", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
+      { name: "dbt (Tests, Contracts, SCD2)", category: "Transformation", levels: { "accordion-india": 0, "razor-group": 1, "propertyfinder-uae": 3 } },
+      { name: "Terraform & GitHub Actions", category: "Infrastructure", levels: { "accordion-india": 1, "razor-group": 1, "propertyfinder-uae": 2 } },
+      { name: "Docker", category: "Infrastructure", levels: { "accordion-india": 1, "razor-group": 0, "propertyfinder-uae": 1 } }
+    ]
+  },
+
+  // 7 structured expertise categories distinguishing Production vs Familiarity/Exposure
+  skillCategories: [
     {
-      category: "Cloud & Big Data Platforms",
-      items: ["Databricks", "Delta Lake", "AWS Redshift", "S3", "Athena", "Spectrum", "DMS", "Lambda", "GCP BigQuery", "Cloud Storage", "Cloud Functions", "ClickHouse", "Snowflake", "Azure"]
+      id: "programming",
+      icon: "code",
+      category: "Programming",
+      items: [
+        { name: "Python", level: "prod" },
+        { name: "SQL (Spark, Redshift, Snowflake)", level: "prod" },
+        { name: "Linux / Bash", level: "prod" }
+      ]
     },
     {
-      category: "Languages & Transformation",
-      items: ["Python", "SQL (Spark, Redshift, Snowflake)", "PySpark", "dbt (incremental, tests, contracts, macros, SCD2)", "Fivetran", "Stitch", "Linux / Bash", "Parquet", "Avro", "JSON / XML"]
+      id: "big-data",
+      icon: "cpu",
+      category: "Big Data",
+      items: [
+        { name: "Apache Spark", level: "prod" },
+        { name: "PySpark", level: "prod" },
+        { name: "Databricks (2+ yrs)", level: "prod" }
+      ]
     },
     {
-      category: "Orchestration & Observability",
-      items: ["Apache Airflow", "Dagster", "GitHub Actions CI/CD", "Terraform", "Git", "Grafana", "Datadog", "Jira"]
+      id: "lakehouse",
+      icon: "layers",
+      category: "Lakehouse & Warehousing",
+      items: [
+        { name: "Delta Lake", level: "prod" },
+        { name: "Snowflake (2+ yrs)", level: "prod" },
+        { name: "AWS Redshift", level: "prod" },
+        { name: "ClickHouse", level: "prod" },
+        { name: "Apache Iceberg", level: "exposure" }
+      ]
     },
     {
-      category: "Modeling, Governance & Quality",
-      items: ["Dimensional Modeling (Star / Snowflake)", "CDC", "Data Lineage & Dictionaries", "3-Sigma & Freshness Checks", "Incident RCA & Runbooks", "PII Compliance (SHA-256)"]
+      id: "cloud",
+      icon: "cloud",
+      category: "Cloud",
+      items: [
+        { name: "AWS (S3, Athena, DMS, Glue, Lambda)", level: "prod" },
+        { name: "GCP (BigQuery, GCS, Functions)", level: "prod" },
+        { name: "Azure", level: "familiar" }
+      ]
     },
     {
-      category: "Analytics, ML & Reporting",
-      items: ["Feature Engineering", "Lead Scoring", "NLP / Sentiment Analysis", "Snowplow", "GA4", "Firebase", "Kochava", "Braze", "Tableau", "QuickSight"]
+      id: "orchestration",
+      icon: "workflow",
+      category: "Orchestration",
+      items: [
+        { name: "Apache Airflow", level: "prod" },
+        { name: "Dagster", level: "prod" }
+      ]
+    },
+    {
+      id: "transformation",
+      icon: "git-merge",
+      category: "Transformation & Quality",
+      items: [
+        { name: "dbt (incremental, tests, contracts, SCD2)", level: "prod" },
+        { name: "Fivetran / Stitch / CDC", level: "prod" },
+        { name: "3-Sigma & Freshness Checks", level: "prod" },
+        { name: "Lineage & SHA-256 PII Compliance", level: "prod" }
+      ]
+    },
+    {
+      id: "infra",
+      icon: "terminal",
+      category: "Infrastructure & CI/CD",
+      items: [
+        { name: "Git & GitHub Actions CI/CD", level: "prod" },
+        { name: "Terraform", level: "familiar" },
+        { name: "Docker", level: "familiar" },
+        { name: "Grafana / Datadog", level: "familiar" }
+      ]
     }
   ],
 
-  repositories: [
+  // Verified, real GitHub Proof of Work cards (no fake repos or URLs)
+  projects: [
     {
-      name: "Data-Engineering",
-      url: "https://github.com/ashishraj-eng/Data-Engineering",
-      language: "Python · SQL · dbt · Dagster · PySpark · Terraform",
-      category: "Featured Proof of Work",
-      description:
-        "End-to-end local-first DuckDB + dbt + Dagster marketing attribution pipeline (edge SHA-256 PII hashing, dead-letter validation, incremental + SCD2 snapshots, data contracts, blocking 3-sigma/freshness checks), PySpark 4.x attribution job, Terraform AWS lakehouse (S3/Glue/Athena/IAM), sanitized Senior DE case studies, curated utilities, and 4-job GitHub Actions CI.",
-      tags: ["DuckDB", "dbt", "Dagster", "PySpark", "Terraform", "AWS Redshift", "SQL", "GitHub Actions"],
+      title: "Marketing Attribution & Identity Resolution Pipeline",
+      badge: "Flagship · CI Verified",
+      category: "Orchestration · ELT · Data Quality",
+      repoUrl: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/projects/marketing_attribution",
+      problem:
+        "Multi-channel ad spend, web events, and CRM leads arrive with PII, malformed rows, and silent upstream gaps—risking broken ROAS reporting and non-compliant raw storage.",
+      architecture:
+        "Local-first medallion ELT pipeline: edge validation + dead-letter JSONL routing + salted SHA-256 PII hashing → DuckDB raw/silver → blocking Dagster 3-sigma & freshness gates → dbt 1.10+ incremental fact, YAML SCD2 snapshot & analytics marts.",
+      decisions: [
+        "Hash raw email/phone once at ingestion (ADR 001) so zero raw PII enters storage.",
+        "Use incremental delete+insert with 2-day lookback + SCD2 snapshots for idempotency (ADR 002).",
+        "Enforce dbt data contracts, unit tests, and blocking Dagster @asset_check gates before materializing marts."
+      ],
+      impact:
+        "Verified in GitHub Actions CI via ruff, pytest, dbt build × 2 (idempotency), and Dagster asset graph loading — zero cloud account required.",
+      stack: ["Python", "DuckDB", "dbt 1.10+", "Dagster", "SQL", "GitHub Actions"],
       featured: true
     },
+    {
+      title: "AWS Medallion Lakehouse Module (Terraform IaC)",
+      badge: "Reference IaC · CI Validated",
+      category: "Cloud Lakehouse · Security · FinOps",
+      repoUrl: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/infra",
+      problem:
+        "Ad-hoc cloud buckets and unbounded Athena queries lead to accidental public exposure, runaway scan bills, and inconsistent permissions across environments.",
+      architecture:
+        "Modular Terraform provisioning encrypted, versioned raw/silver/curated/athena-results S3 buckets, Glue Data Catalog database, cost-guarded Athena workgroup, and least-privilege IAM execution role.",
+      decisions: [
+        "Enforce 10 GiB per-query Athena scan cutoff and S3 lifecycle rules (GLACIER_IR after 90 days; 30-day query expiration).",
+        "Scope IAM strictly to project buckets and Glue database — read-only raw, read/write silver & curated."
+      ],
+      impact:
+        "Validated in CI on every push via terraform fmt -check, init -backend=false, and terraform validate.",
+      stack: ["Terraform", "AWS S3", "AWS Glue", "Athena", "IAM", "CI/CD"],
+      featured: false
+    },
+    {
+      title: "PySpark 4.x Distributed Session Attribution Job",
+      badge: "Distributed Compute · CI Verified",
+      category: "Spark · Performance Tuning",
+      repoUrl: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/spark",
+      problem:
+        "High-volume clickstream and session datasets suffer from duplicate events, expensive shuffle joins on small dimension tables, and hot-key skew.",
+      architecture:
+        "PySpark batch job performing deterministic ROW_NUMBER() deduplication, F.broadcast() dimension joins, skew-salting helper, and Parquet output partitioned by (market, event_date).",
+      decisions: [
+        "Eliminate shuffle overhead via broadcast joins for compact channel dimension lookups.",
+        "Provide explicit salting helper for hot keys and partition pruning layout for downstream scans."
+      ],
+      impact:
+        "Unit- and integration-tested in CI using a real local-mode SparkSession (Python 3.12 + Java 17).",
+      stack: ["PySpark 4.x", "Apache Spark", "Parquet", "Python", "pytest"],
+      featured: false
+    },
+    {
+      title: "Curated AWS/DB Utilities & Redshift XX000 Diagnostics",
+      badge: "Production Utilities · 25 Tests",
+      category: "Cloud Automation · Reliability",
+      repoUrl: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/python",
+      problem:
+        "Operational workflows like DMS log cleanup, S3 existence validation, Redshift view backups, and serializable isolation failures (XX000) need reliable, repeatable tooling.",
+      architecture:
+        "Type-hinted Python utilities (Redshift/MySQL connections, DMS Lambda handler, paginated DynamoDB scan, S3 CSV uploads & head_object checks, HTTP uptime alerts) plus SQLFluff-linted Redshift diagnostic SQL.",
+      decisions: [
+        "Guaranteed connection cleanup, strict head_object error handling (re-raising non-404s), and environment-driven config.",
+        "Exclude unmaintained starter stubs into archive/reference_templates/ outside CI."
+      ],
+      impact:
+        "Covered by 25 mocked pytest unit tests, ruff formatting/linting, and sqlfluff Redshift linting in CI.",
+      stack: ["Python", "AWS DMS", "S3", "DynamoDB", "Redshift SQL", "pytest", "SQLFluff"],
+      featured: false
+    }
+  ],
+
+  // Secondary public GitHub repos kept honest & compact
+  secondaryRepos: [
     {
       name: "Powershell-Development",
       url: "https://github.com/ashishraj-eng/Powershell-Development",
       language: "PowerShell",
-      category: "Ops & Automation",
-      description:
-        "PowerShell automation scripts built to streamline service manager workflows and eliminate repetitive operational tasks.",
-      tags: ["PowerShell", "Service Management", "Automation"],
-      featured: false
+      description: "Service manager workflow automations reducing repetitive operational tasks."
     },
     {
       name: "Django_devProjects",
       url: "https://github.com/ashishraj-eng/Django_devProjects",
-      language: "Python",
-      category: "Web & Backend Foundations",
-      description:
-        "Django-based backend web applications and learning projects exploring MVC patterns, routing, and relational data modeling.",
-      tags: ["Python", "Django", "Web"],
-      featured: false
+      language: "Python · Django",
+      description: "Early backend web development explorations (MVC patterns, routing, relational models)."
     },
     {
       name: "Unity_dev",
       url: "https://github.com/ashishraj-eng/Unity_dev",
-      language: "C#",
-      category: "Interactive Exploration",
-      description:
-        "C# scripting and interactive development projects built in Unity.",
-      tags: ["C#", "Unity"],
-      featured: false
+      language: "C# · Unity",
+      description: "Earlier interactive C# scripting exploration."
+    }
+  ],
+
+  // Real sanitized case studies in github.com/ashishraj-eng/Data-Engineering/docs/case_studies/
+  caseStudies: [
+    {
+      num: "01",
+      title: "Zero-Downtime Redshift DDL Tuning & XX000 Isolation Debugging",
+      theme: "Performance · Skew Diagnosis · Concurrency",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/docs/case_studies/01_redshift_zero_downtime_ddl_tuning.md"
+    },
+    {
+      num: "02",
+      title: "Catching Silent Freshness Gaps with 3-Sigma Monitoring & Runbooks",
+      theme: "Data Reliability · Alerting · Incident Response",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/docs/case_studies/02_silent_freshness_gaps_and_3sigma_monitoring.md"
+    },
+    {
+      num: "03",
+      title: "Incremental + SCD2 vs. Full Refresh in Modern ELT",
+      theme: "Cost/Latency Trade-offs · Idempotency · Auditability",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/docs/case_studies/03_incremental_scd2_vs_full_refresh.md"
     }
   ],
 
@@ -397,13 +671,16 @@ window.CAREER_DATA = {
   ],
 
   nextChapter: {
-    heading: "What I'm Looking For Next",
+    heading: "Open to Senior Data Engineering Opportunities",
     description:
-      "Excited to join high-ownership teams tackling large-scale cloud data platforms, cross-system integrations, and analytics reliability—remote or open to relocation.",
+      "Ready to contribute to high-ownership global data teams—architecting reliable cloud data platforms, modern lakehouses, and analytics systems.",
     preferences: [
-      "Senior / Staff Data Engineer or Analytics Platform roles",
-      "Cloud warehouse modernization, dbt/Dagster/Airflow & cross-cloud pipelines",
-      "High-impact Forward Deployed / Data Integration engineering partnering directly with stakeholders"
+      "Dubai / UAE relocation",
+      "Remote-first international companies",
+      "Senior Data Engineer",
+      "Data Platform Engineering",
+      "Cloud Data Engineering",
+      "Lakehouse Architecture"
     ]
   }
 };

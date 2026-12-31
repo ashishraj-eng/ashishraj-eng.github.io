@@ -4,7 +4,9 @@
 
   const state = {
     activeTheme: "all",
-    activeRoleId: null
+    activeRoleId: null,
+    activeView: "timeline", // "timeline" | "impact"
+    cmdkIndex: 0
   };
 
   const el = (id) => document.getElementById(id);
@@ -16,19 +18,36 @@
   const themeLabelMap = new Map(data.themes.map((t) => [t.id, t.label]));
   const repoMap = new Map(data.repositories.map((r) => [r.name, r]));
 
-  // ---------------- Theme (Light / Dark) ----------------
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = el("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.hidden = true;
+    }, 2400);
+  }
+
+  // ---------------- Theme (Default: 2027 Obsidian Dark) ----------------
   function initTheme() {
     const saved = localStorage.getItem("portfolio-theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = saved || (prefersDark ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", initial);
+    const initial = saved || "dark";
+    applyTheme(initial);
 
     el("theme-toggle").addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
+      applyTheme(next);
       localStorage.setItem("portfolio-theme", next);
+      showToast(next === "dark" ? "Switched to dark mode" : "Switched to light mode");
     });
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#07080d" : "#f8f9fc");
   }
 
   // ---------------- Draft Banner ----------------
@@ -41,22 +60,52 @@
     });
   }
 
-  // ---------------- Profile & Hero ----------------
+  // ---------------- Scroll Progress & Reveal ----------------
+  function initScrollEffects() {
+    const bar = el("scroll-progress");
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      bar.style.width = max > 0 ? `${(doc.scrollTop / max) * 100}%` : "0%";
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+  }
+
+  // ---------------- Cursor Spotlight Cards ----------------
+  function initSpotlights() {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".spotlight-card, .repo-card, .impact-tile, .metric-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  // ---------------- Profile & Bento Hero ----------------
   function renderProfile() {
     const p = data.profile;
-    document.title = `${p.name} — ${p.title} | Career Flow`;
-    el("brand-initials").textContent = p.initials || "PF";
+    document.title = `${p.name} — ${p.title}`;
+    el("brand-initials").textContent = p.initials || "AR";
     el("brand-name").textContent = p.name;
-    el("hero-tagline").textContent = p.tagline;
+    el("hero-availability").textContent = p.availability;
+    el("hero-location").textContent = p.location;
     el("hero-name").textContent = p.name;
     el("hero-role").textContent = p.title;
+    el("hero-tagline").textContent = p.tagline;
     el("hero-summary").textContent = p.summary;
-
-    el("hero-meta").innerHTML = `
-      <span class="meta-pill"><span class="status-dot" aria-hidden="true"></span>${esc(p.availability)}</span>
-      <span class="meta-pill">${esc(p.location)}</span>
-      <span class="meta-pill"><code>${esc(p.handle)}</code></span>
-    `;
 
     el("cta-github").href = p.links.github;
     el("cta-linkedin").href = p.links.linkedin;
@@ -64,10 +113,12 @@
     el("pow-profile-link").href = p.links.github;
     el("footer-email").href = p.links.email;
     el("footer-github").href = p.links.github;
-    el("footer-copy").textContent = `© ${new Date().getFullYear()} ${p.name} · Built for fast recruiter review`;
+    el("footer-copy").textContent = `© 2027 ${p.name} · Engineered for clarity & speed`;
 
-    const resumeBtn = el("resume-action-btn");
-    resumeBtn.addEventListener("click", () => {
+    const plainEmail = p.links.email.replace(/^mailto:/i, "");
+    el("copy-email-btn").addEventListener("click", () => copyEmail(plainEmail));
+
+    el("resume-action-btn").addEventListener("click", () => {
       if (p.resumePdfUrl) {
         window.open(p.resumePdfUrl, "_blank", "noopener");
       } else {
@@ -78,36 +129,42 @@
     el("metrics-grid").innerHTML = data.metrics
       .map(
         (m) => `
-        <div class="metric-card">
+        <div class="metric-card spotlight-card reveal">
           <div class="metric-value">${esc(m.value)}</div>
-          <div class="metric-label">${esc(m.label)}</div>
-          ${m.hint ? `<div class="metric-hint">${esc(m.hint)}</div>` : ""}
+          <div>
+            <div class="metric-label">${esc(m.label)}</div>
+            ${m.hint ? `<div class="metric-hint">${esc(m.hint)}</div>` : ""}
+          </div>
         </div>`
       )
       .join("");
   }
 
-  // ---------------- Horizontal Career Flow Map ----------------
-  function renderFlowMap() {
-    // Chronological left → right (earliest first)
-    const chrono = [...data.experience].reverse();
-    const arrowSvg = `
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14"></path>
-        <path d="m12 5 7 7-7 7"></path>
-      </svg>`;
+  function copyEmail(email) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(
+        () => showToast(`Copied ${email}`),
+        () => showToast(email)
+      );
+    } else {
+      showToast(email);
+    }
+  }
 
+  // ---------------- Horizontal Career Flow DAG ----------------
+  function renderFlowMap() {
+    const chrono = [...data.experience].reverse();
     el("flow-map").innerHTML = chrono
       .map((item, idx) => {
         const isActive = state.activeRoleId === item.id;
         return `
-          <button type="button" class="flow-node ${isActive ? "is-active" : ""}" data-role-id="${esc(item.id)}" role="listitem">
+          <button type="button" class="flow-node spotlight-card ${isActive ? "is-active" : ""}" data-role-id="${esc(item.id)}" role="listitem">
             <div class="flow-node__years">${esc(item.start)} → ${esc(item.end)}</div>
             <div class="flow-node__org">${esc(item.organization)}</div>
             <div class="flow-node__role">${esc(item.role)}</div>
             <span class="flow-node__duration">${esc(item.durationLabel)}</span>
           </button>
-          ${idx < chrono.length - 1 ? `<div class="flow-connector" aria-hidden="true">${arrowSvg}</div>` : ""}
+          ${idx < chrono.length - 1 ? `<div class="flow-connector" aria-hidden="true"></div>` : ""}
         `;
       })
       .join("");
@@ -116,6 +173,7 @@
       btn.addEventListener("click", () => {
         const roleId = btn.dataset.roleId;
         state.activeRoleId = roleId;
+        if (state.activeView !== "timeline") setView("timeline");
         renderFlowMap();
         const card = document.getElementById(`role-card-${roleId}`);
         if (card) {
@@ -127,13 +185,31 @@
     });
   }
 
+  // ---------------- View Switcher (Timeline vs Impact Wins) ----------------
+  function initViewSwitcher() {
+    el("view-timeline-btn").addEventListener("click", () => setView("timeline"));
+    el("view-impact-btn").addEventListener("click", () => setView("impact"));
+  }
+
+  function setView(view) {
+    state.activeView = view;
+    const isTimeline = view === "timeline";
+    el("view-timeline-btn").classList.toggle("is-active", isTimeline);
+    el("view-timeline-btn").setAttribute("aria-selected", String(isTimeline));
+    el("view-impact-btn").classList.toggle("is-active", !isTimeline);
+    el("view-impact-btn").setAttribute("aria-selected", String(!isTimeline));
+
+    el("timeline").hidden = !isTimeline;
+    el("impact-bento").hidden = isTimeline;
+    el("filter-bar").hidden = !isTimeline;
+    el("filter-status").hidden = !isTimeline;
+    if (!isTimeline) el("clear-filters").hidden = true;
+    else el("clear-filters").hidden = state.activeTheme === "all";
+  }
+
   // ---------------- Theme Filters ----------------
   function renderFilters() {
-    const chips = [
-      { id: "all", label: "All Contributions" },
-      ...data.themes
-    ];
-
+    const chips = [{ id: "all", label: "All Contributions" }, ...data.themes];
     el("filter-bar").innerHTML = chips
       .map(
         (c) => `
@@ -147,13 +223,11 @@
       .join("");
 
     el("filter-bar").querySelectorAll(".filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        setThemeFilter(chip.dataset.themeId);
-      });
+      chip.addEventListener("click", () => setThemeFilter(chip.dataset.themeId));
     });
-
-    const clearBtn = el("clear-filters");
-    clearBtn.hidden = state.activeTheme === "all";
+    if (state.activeView === "timeline") {
+      el("clear-filters").hidden = state.activeTheme === "all";
+    }
   }
 
   function setThemeFilter(themeId) {
@@ -168,13 +242,12 @@
     const matches = data.experience.filter(
       (item) => active === "all" || item.themes.includes(active)
     );
-
     const status = el("filter-status");
     if (active === "all") {
-      status.textContent = `Showing all ${data.experience.length} organizations in reverse-chronological order.`;
+      status.textContent = `SHOWING ${data.experience.length} / ${data.experience.length} ORGANIZATIONS · REVERSE CHRONOLOGICAL`;
     } else {
       const label = themeLabelMap.get(active) || active;
-      status.textContent = `Highlighting ${matches.length} of ${data.experience.length} organizations where you contributed to “${label}”.`;
+      status.textContent = `FILTER: ${label.toUpperCase()} · ${matches.length} / ${data.experience.length} MATCHING`;
     }
 
     el("timeline").innerHTML = data.experience
@@ -184,18 +257,13 @@
           item.progression && item.progression.length > 1
             ? `<div class="progression-strip">
                 ${item.progression
-                  .map(
-                    (p) => `<span class="progression-badge">${esc(p.role)} · ${esc(p.period)}</span>`
-                  )
+                  .map((p) => `<span class="progression-badge">${esc(p.role)} · ${esc(p.period)}</span>`)
                   .join("")}
                </div>`
             : "";
 
         return `
-          <article
-            id="role-card-${esc(item.id)}"
-            class="timeline-item ${isMatch ? "" : "is-dimmed"}"
-          >
+          <article id="role-card-${esc(item.id)}" class="timeline-item spotlight-card ${isMatch ? "" : "is-dimmed"}">
             <div class="role-top">
               <div>
                 <p class="role-org">${esc(item.organization)}${item.industry ? ` · ${esc(item.industry)}` : ""}</p>
@@ -207,7 +275,7 @@
               </div>
             </div>
 
-            ${item.scope ? `<div class="role-scope">Scope: ${esc(item.scope)}</div>` : ""}
+            ${item.scope ? `<div class="role-scope">${esc(item.scope)}</div>` : ""}
             ${progressionHtml}
 
             <p class="role-headline">${esc(item.headline)}</p>
@@ -222,7 +290,7 @@
                   .join("")}
               </div>
               <button type="button" class="btn btn-secondary btn-sm open-drawer-btn" data-role-id="${esc(item.id)}">
-                Read Full Story →
+                Case Study →
               </button>
             </div>
           </article>`;
@@ -230,6 +298,28 @@
       .join("");
 
     el("timeline").querySelectorAll(".open-drawer-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openDrawer(btn.dataset.roleId));
+    });
+  }
+
+  // ---------------- 30-Second Impact Wins Bento ----------------
+  function renderImpactWins() {
+    const wins = data.impactWins || [];
+    el("impact-bento").innerHTML = wins
+      .map(
+        (w) => `
+        <button type="button" class="impact-tile spotlight-card" data-role-id="${esc(w.roleId)}">
+          <div>
+            <div class="impact-tile__num">${esc(w.metric)}</div>
+            <div class="impact-tile__label">${esc(w.label)}</div>
+            <div class="impact-tile__detail">${esc(w.detail)}</div>
+          </div>
+          <div class="impact-tile__org">${esc(w.org)} · Open Story →</div>
+        </button>`
+      )
+      .join("");
+
+    el("impact-bento").querySelectorAll(".impact-tile").forEach((btn) => {
       btn.addEventListener("click", () => openDrawer(btn.dataset.roleId));
     });
   }
@@ -283,10 +373,10 @@
       </tbody>`;
 
     el("matrix-table").innerHTML = thead + tbody;
-
     el("matrix-table").querySelectorAll(".matrix-cell-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const { themeId, roleId } = btn.dataset;
+        setView("timeline");
         setThemeFilter(themeId);
         const card = document.getElementById(`role-card-${roleId}`);
         if (card) {
@@ -298,12 +388,12 @@
     });
   }
 
-  // ---------------- Proof of Work Repositories ----------------
+  // ---------------- Proof of Work ----------------
   function renderRepos() {
     el("repo-grid").innerHTML = data.repositories
       .map(
         (repo) => `
-        <article class="repo-card ${repo.featured ? "is-featured" : ""}">
+        <article class="repo-card spotlight-card reveal ${repo.featured ? "is-featured" : ""}">
           <div class="repo-top">
             <span class="repo-category">${esc(repo.category)}</span>
             <span class="repo-lang">${esc(repo.language)}</span>
@@ -332,7 +422,7 @@
     grid.innerHTML = data.skills
       .map(
         (group) => `
-        <div class="skill-card">
+        <div class="skill-card spotlight-card reveal">
           <h3>${esc(group.category)}</h3>
           <div class="tag-row">
             ${group.items.map((item) => `<span class="tag">${esc(item)}</span>`).join("")}
@@ -432,13 +522,167 @@
     document.body.style.overflow = "";
   }
 
-  function initDrawerEvents() {
+  // ---------------- ⌘K Command Palette ----------------
+  function buildCommands() {
+    const email = data.profile.links.email.replace(/^mailto:/i, "");
+    const cmds = [
+      ...data.experience.map((r) => ({
+        group: "Career Stories",
+        label: r.organization,
+        sub: r.role,
+        action: () => openDrawer(r.id)
+      })),
+      ...data.themes.map((t) => ({
+        group: "Filter Capabilities",
+        label: `Filter: ${t.label}`,
+        sub: "Timeline",
+        action: () => {
+          setView("timeline");
+          setThemeFilter(t.id);
+          el("career-flow").scrollIntoView({ behavior: "smooth" });
+        }
+      })),
+      {
+        group: "Views & Actions",
+        label: "Switch to Impact Wins Bento",
+        sub: "30s scan",
+        action: () => {
+          setView("impact");
+          el("career-flow").scrollIntoView({ behavior: "smooth" });
+        }
+      },
+      {
+        group: "Views & Actions",
+        label: "Open 1-Page Resume PDF",
+        sub: "resume.pdf",
+        action: () => {
+          if (data.profile.resumePdfUrl) window.open(data.profile.resumePdfUrl, "_blank", "noopener");
+          else window.print();
+        }
+      },
+      {
+        group: "Views & Actions",
+        label: "Copy Email Address",
+        sub: email,
+        action: () => copyEmail(email)
+      },
+      {
+        group: "Views & Actions",
+        label: "Toggle Dark / Light Theme",
+        sub: "Appearance",
+        action: () => el("theme-toggle").click()
+      },
+      {
+        group: "Links",
+        label: "GitHub Profile",
+        sub: "@ashishraj-eng",
+        action: () => window.open(data.profile.links.github, "_blank", "noopener")
+      },
+      {
+        group: "Links",
+        label: "LinkedIn Profile",
+        sub: "ashishraj97",
+        action: () => window.open(data.profile.links.linkedin, "_blank", "noopener")
+      }
+    ];
+    return cmds;
+  }
+
+  let allCommands = [];
+  let filteredCommands = [];
+
+  function openCmdk() {
+    allCommands = buildCommands();
+    el("cmdk-backdrop").hidden = false;
+    el("cmdk-input").value = "";
+    state.cmdkIndex = 0;
+    renderCmdkList("");
+    el("cmdk-input").focus();
+  }
+
+  function closeCmdk() {
+    el("cmdk-backdrop").hidden = true;
+  }
+
+  function renderCmdkList(query) {
+    const q = query.trim().toLowerCase();
+    filteredCommands = allCommands.filter(
+      (c) => !q || c.label.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+    );
+    if (state.cmdkIndex >= filteredCommands.length) state.cmdkIndex = 0;
+
+    if (!filteredCommands.length) {
+      el("cmdk-list").innerHTML = `<div class="cmdk-group">No matching commands</div>`;
+      return;
+    }
+
+    let lastGroup = "";
+    el("cmdk-list").innerHTML = filteredCommands
+      .map((cmd, idx) => {
+        const heading = cmd.group !== lastGroup ? `<div class="cmdk-group">${esc(cmd.group)}</div>` : "";
+        lastGroup = cmd.group;
+        return `${heading}<button type="button" class="cmdk-item ${idx === state.cmdkIndex ? "is-selected" : ""}" data-idx="${idx}" role="option">
+          <span>${esc(cmd.label)}</span>
+          <span class="cmdk-item__sub">${esc(cmd.sub)}</span>
+        </button>`;
+      })
+      .join("");
+
+    el("cmdk-list").querySelectorAll(".cmdk-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = filteredCommands[Number(btn.dataset.idx)];
+        closeCmdk();
+        if (c) c.action();
+      });
+    });
+  }
+
+  function initInteractiveControls() {
     el("drawer-close").addEventListener("click", closeDrawer);
     el("drawer-backdrop").addEventListener("click", closeDrawer);
     el("clear-filters").addEventListener("click", () => setThemeFilter("all"));
+
+    el("cmdk-trigger").addEventListener("click", openCmdk);
+    el("cmdk-backdrop").addEventListener("click", (e) => {
+      if (e.target === el("cmdk-backdrop")) closeCmdk();
+    });
+    el("cmdk-input").addEventListener("input", (e) => {
+      state.cmdkIndex = 0;
+      renderCmdkList(e.target.value);
+    });
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !el("role-drawer").hidden) {
-        closeDrawer();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (el("cmdk-backdrop").hidden) openCmdk();
+        else closeCmdk();
+        return;
+      }
+
+      if (!el("cmdk-backdrop").hidden) {
+        if (e.key === "Escape") {
+          closeCmdk();
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          state.cmdkIndex = (state.cmdkIndex + 1) % Math.max(1, filteredCommands.length);
+          renderCmdkList(el("cmdk-input").value);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          state.cmdkIndex = (state.cmdkIndex - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length);
+          renderCmdkList(el("cmdk-input").value);
+        } else if (e.key === "Enter" && filteredCommands[state.cmdkIndex]) {
+          e.preventDefault();
+          const c = filteredCommands[state.cmdkIndex];
+          closeCmdk();
+          c.action();
+        }
+        return;
+      }
+
+      if (!el("role-drawer").hidden) {
+        if (e.key === "Escape") closeDrawer();
+        else if (e.key === "ArrowLeft" && !el("drawer-prev").disabled) el("drawer-prev").click();
+        else if (e.key === "ArrowRight" && !el("drawer-next").disabled) el("drawer-next").click();
       }
     });
   }
@@ -448,11 +692,15 @@
   initBanner();
   renderProfile();
   renderFlowMap();
+  initViewSwitcher();
   renderFilters();
   renderTimeline();
+  renderImpactWins();
   renderMatrix();
   renderRepos();
   renderSkills();
   renderFooterSections();
-  initDrawerEvents();
+  initInteractiveControls();
+  initSpotlights();
+  initScrollEffects();
 })();

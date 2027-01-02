@@ -1,39 +1,28 @@
-# Career Flow Portfolio (`@ashishraj-eng`)
+# Ashish Raj — Senior Data Engineer Portfolio
 
-A zero-dependency, recruiter-friendly career-flow website built with plain HTML, CSS, and JavaScript. Designed to publish straight to **GitHub Pages** (`https://ashishraj-eng.github.io`) with no build step required.
+Live at **[`https://ashishraj-eng.github.io/`](https://ashishraj-eng.github.io/)** — a zero-dependency static portfolio built for recruiters and hiring managers across Dubai, UAE and remote-first global teams.
+
+## Key Features
+- **5-Second Seniority Hero:** Positioning, 6 years of experience, primary production stack, live availability, and direct CTAs (**Download Resume**, **Explore Projects**, **Contact Me**).
+- **Interactive Career DAG & Bullet-Level Filtering:** Chronological progression (horizontal on desktop, vertical on mobile) with per-highlight filtering across organizations and a `Timeline ↔ Impact Wins` toggle.
+- **Dual-Mode Contribution Matrix:** Switch between **Technologies × Organization** (`Primary` / `Secondary` / `Exposure`) and **Capabilities**.
+- **Architecture & Engineering Section:** Tabbed SVG diagrams (implemented flagship `DuckDB + dbt + Dagster` medallion pipeline, validated AWS `Terraform` lakehouse module, and a clearly labeled conceptual streaming blueprint) plus 3 sanitized case studies.
+- **Verified Proof of Work & Code Peek:** CI badge, problem/architecture/decision cards linked straight to [`ashishraj-eng/Data-Engineering`](https://github.com/ashishraj-eng/Data-Engineering), and a tabbed real code viewer (`dbt SQL`, `PySpark`, `Redshift SQL`).
+- **7-Category Technical Expertise:** Explicitly distinguishes **Production**, **Familiarity**, and **Exposure** (e.g., `Apache Iceberg`).
+- **Tailored Recruiter Share Links (`?focus=`):** E.g. `?focus=dubai`, `?focus=snowflake`, `?focus=databricks`, `?focus=dbt`, `?focus=governance`.
+- **`⌘K` Command Palette:** Instant keyboard navigation, focus-link copying, theme toggle, and resume access.
+- **Live Google Doc Resume Export:** `Download Resume` points directly to the read-only public Google Doc PDF export (`data/career.js`).
+- **Social Sharing Card:** Custom `1200×630` preview image at `assets/og-preview.png`.
 
 ## Structure
-
-- `index.html` — Page layout, navigation, and slide-over role drawer
-- `styles.css` — Light/dark design system, responsive timeline, matrix styles, and print-to-PDF resume layout
-- `app.js` — Interactive Career Flow map, cross-organization theme filtering, contribution matrix, and detail drawer
-- `data/career.js` — **Single file to edit** with your real resume, metrics, career stories, and links
-
-## Quick Customization
-
-1. Open `data/career.js` and replace the placeholder entries in `profile`, `metrics`, `experience`, `credentials`, and `nextChapter`.
-2. Set `showTemplateBanner: false` to hide the top Draft Preview notice.
-3. Optional: drop your PDF resume into this folder as `resume.pdf` and set `resumePdfUrl: "./resume.pdf"` in `data/career.js` (otherwise the **Resume PDF** button opens a print-formatted resume view).
+- `index.html` — Layout, SEO/OpenGraph metadata, and accessible dialogs
+- `styles.css` — Dark/light theme tokens, responsive layouts, and print CSS
+- `app.js` — Interactive DAG, filtering, matrix, architecture tabs, Code Peek, `⌘K`, `?focus=`, and drawer
+- `data/career.js` — Single source of truth for career data, metrics, skills, projects, and snippets
+- `assets/og-preview.png` — OpenGraph / Twitter `summary_large_image` card
 
 ## Local Preview
-
-Double-click `index.html`, or run a local server:
-
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory /Users/ashishr/workspace/GitHub/portfolio
 ```
-
-Then visit `http://localhost:8000`.
-
-## Publish to GitHub Pages
-
-1. Create a public GitHub repository named **`ashishraj-eng.github.io`**.
-2. Push this folder to `main`:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Initial career-flow portfolio"
-   git remote add origin https://github.com/ashishraj-eng/ashishraj-eng.github.io.git
-   git push -u origin main
-   ```
-3. In GitHub → **Settings → Pages**, verify Source is set to `Deploy from a branch` → `main` / `(root)`. Your site will go live at `https://ashishraj-eng.github.io`.
+Then open `http://localhost:8000`.

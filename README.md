@@ -23,6 +23,6 @@ Live at **[`https://ashishraj-eng.github.io/`](https://ashishraj-eng.github.io/)
 
 ## Local Preview
 ```bash
-python3 -m http.server 8000 --directory /Users/ashishr/workspace/GitHub/portfolio
+python3 -m http.server 8000
 ```
 Then open `http://localhost:8000`.

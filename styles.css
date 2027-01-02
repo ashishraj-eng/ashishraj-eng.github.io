@@ -57,7 +57,7 @@
   --surface-hover: #ffffff;
   --text: #0b0f19;
   --text-secondary: #434d61;
-  --text-muted: #687387;
+  --text-muted: #525d73;
 
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.18);
@@ -336,7 +336,7 @@ kbd {
   padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--surface) 92%, var(--border));
   color: var(--text-muted);
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -548,7 +548,7 @@ kbd {
   color: var(--text-secondary);
 }
 
-.hero-accent-line em {
+.hero-title em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
@@ -1297,7 +1297,7 @@ kbd {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--bg-elev) 60%, var(--surface-solid));
 }
 
 .matrix-cell-btn {
@@ -1770,8 +1770,10 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .pulse-dot, .pipe-stream, .flow-connector::after, .packet { animation: none; }
+  .pulse-dot, .pipe-stream, .flow-connector::after, .packet, .role-drawer, .cmdk-modal { animation: none; }
+  * { transition-duration: 0.01ms !important; }
 }
 
 /* ---------- Responsive ---------- */
@@ -1888,7 +1890,7 @@ kbd {
     break-inside: avoid;
   }
 
-  .hero-accent-line em,
+  .hero-title em,
   .metric-value,
   .impact-tile__num {
     color: #0f766e !important;
@@ -2676,7 +2678,7 @@ kbd {
 
 .bar-row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 68px;
+  grid-template-columns: 44px minmax(0, 1fr) 78px;
   align-items: center;
   gap: 8px;
   margin-top: 7px;
@@ -2845,7 +2847,13 @@ kbd {
 @media print {
   .focus-banner,
   .code-peek-card,
-  .ci-badge-link {
+  .ci-badge-link,
+  .arch-card .segmented,
+  .segmented,
+  #arch-link,
+  .project-footer a.btn,
+  .matrix-legend-bar,
+  .arch-diagram-wrap {
     display: none !important;
   }
 }

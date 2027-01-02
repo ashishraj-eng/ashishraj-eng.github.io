@@ -822,7 +822,9 @@ SELECT
     sortkey1,
     tbl_rows
 FROM svv_table_info
-WHERE table_id = 123456;`
+WHERE table_id = 123456;
+
+-- ... (See full file on GitHub for remaining diagnostic query)`
     }
   }
 };

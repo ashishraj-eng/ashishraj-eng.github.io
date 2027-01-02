@@ -682,5 +682,134 @@ window.CAREER_DATA = {
       "Cloud Data Engineering",
       "Lakehouse Architecture"
     ]
+  },
+
+  // Real Before → After outcome visuals
+  impactVisuals: [
+    {
+      label: "Reporting Latency (Snowflake → Redshift)",
+      org: "PropertyFinder UAE",
+      beforeLabel: "60 min",
+      afterLabel: "<10 min",
+      delta: "−83%+",
+      beforePct: 100,
+      afterPct: 16
+    },
+    {
+      label: "BI Query Time (Star / Snowflake Schemas)",
+      org: "Accordion India",
+      beforeLabel: "Baseline",
+      afterLabel: "90% faster",
+      delta: "−90%",
+      beforePct: 100,
+      afterPct: 10
+    },
+    {
+      label: "Pipeline Data Reliability (3-Sigma Checks)",
+      org: "Accordion India",
+      beforeLabel: "Manual QA",
+      afterLabel: "99.73%",
+      delta: "99.73%",
+      beforePct: 68,
+      afterPct: 99.73
+    }
+  ],
+
+  // Real code excerpts copied verbatim from github.com/ashishraj-eng/Data-Engineering
+  codeSnippets: {
+    dbt: {
+      title: "dbt Incremental Fact — Fail-Fast Schema & 2-Day Lookback",
+      path: "projects/marketing_attribution/dbt_project/models/marts/fct_attributed_leads.sql",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/projects/marketing_attribution/dbt_project/models/marts/fct_attributed_leads.sql",
+      code: `{{ config(
+    materialized='incremental',
+    unique_key='lead_id',
+    incremental_strategy='delete+insert',
+    on_schema_change='fail'
+) }}
+
+SELECT
+    CAST(lead_id AS VARCHAR) AS lead_id,
+    CAST(lead_date AS DATE) AS lead_date,
+    CAST(market AS VARCHAR) AS market,
+    CAST(email_sha256 AS VARCHAR) AS email_sha256,
+    CAST(phone_sha256 AS VARCHAR) AS phone_sha256,
+    CAST(attributed_channel AS VARCHAR) AS attributed_channel,
+    CAST(is_converted AS BOOLEAN) AS is_converted,
+    CAST(deal_value_usd AS DOUBLE) AS deal_value_usd
+FROM {{ ref('int_lead_touchpoints') }}
+{% if is_incremental() %}
+WHERE updated_ts >= (
+    SELECT COALESCE(MAX(updated_ts), TIMESTAMP '1970-01-01 00:00:00') - INTERVAL 2 DAY
+    FROM {{ this }}
+)
+{% endif %}`
+    },
+    spark: {
+      title: "PySpark 4.x — Deterministic Deduplication & Broadcast Join",
+      path: "spark/session_attribution.py",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/spark/session_attribution.py",
+      code: `def build_channel_attribution(events_df: Any, channel_dim_df: Any) -> Any:
+    """Deduplicate events, enrich via broadcast join, and aggregate daily session metrics."""
+    dedup_window = Window.partitionBy("event_id").orderBy(
+        F.to_timestamp("event_ts").desc(),
+        F.col("event_name").desc(),
+    )
+
+    deduped = (
+        events_df.withColumn("_rn", F.row_number().over(dedup_window))
+        .filter(F.col("_rn") == 1)
+        .drop("_rn")
+        .withColumn("event_date", F.to_date("event_ts"))
+        .withColumn("channel_norm", F.lower(F.trim(F.col("channel"))))
+    )
+
+    enriched = deduped.join(
+        F.broadcast(channel_lookup),
+        on="channel_norm",
+        how="left",
+    )
+
+    return enriched.groupBy("market", "event_date", "channel_norm", "channel_group").agg(
+        F.count("*").alias("total_events"),
+        F.countDistinct("anonymous_user_id").alias("unique_users"),
+        F.sum(F.when(F.col("event_name") == "lead_submit", 1).otherwise(0)).alias("lead_submits"),
+    )`
+    },
+    redshift: {
+      title: "Redshift XX000 — Serializable Isolation Conflict Diagnostics",
+      path: "redshift/debug_serializable_isolation_violations.sql",
+      url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/redshift/debug_serializable_isolation_violations.sql",
+      code: `-- 1. Inspect the exact interleaving of statements across conflicting transactions.
+SELECT
+    xid,
+    starttime,
+    BTRIM(text) AS statement_text
+FROM svl_statementtext
+WHERE xid IN (100001, 100002)
+ORDER BY starttime;
+
+-- 3. Confirm which conflicting transaction Redshift aborted.
+SELECT
+    table_id,
+    xact_id,
+    process_id,
+    xact_start_ts,
+    abort_time
+FROM stl_tr_conflict
+WHERE xact_id IN (100001, 100002)
+ORDER BY xact_start_ts;
+
+-- 4. Resolve table_id to schema, table name, diststyle, sortkey1, and row count.
+SELECT
+    table_id,
+    schema,
+    "table" AS tbl_name,
+    diststyle,
+    sortkey1,
+    tbl_rows
+FROM svv_table_info
+WHERE table_id = 123456;`
+    }
   }
 };

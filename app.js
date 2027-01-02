@@ -8,6 +8,7 @@
     activeView: "timeline",   // "timeline" | "impact"
     matrixMode: "tech",       // "tech" | "theme"
     activeArch: "medallion",  // "medallion" | "terraform" | "conceptual"
+    activeSnippet: "dbt",
     cmdkIndex: 0
   };
 
@@ -644,6 +645,124 @@
       .join("");
   }
 
+  // ---------------- Before → After Impact Visuals ----------------
+  function renderImpactVisuals() {
+    const grid = el("impact-bars-grid");
+    if (!grid || !data.impactVisuals) return;
+    grid.innerHTML = data.impactVisuals
+      .map(
+        (v) => `
+        <div class="impact-bar-item">
+          <div class="impact-bar-top">
+            <div>
+              <strong>${esc(v.label)}</strong>
+              <span class="impact-bar-org">${esc(v.org)}</span>
+            </div>
+            <span class="impact-bar-delta">${esc(v.delta)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">Before</span>
+            <div class="bar-track"><div class="bar-fill is-before" style="width:${Number(v.beforePct)}%"></div></div>
+            <span class="bar-val">${esc(v.beforeLabel)}</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-lbl">After</span>
+            <div class="bar-track"><div class="bar-fill is-after" style="width:${Number(v.afterPct)}%"></div></div>
+            <span class="bar-val is-after-val">${esc(v.afterLabel)}</span>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  // ---------------- Interactive Code Peek Viewer ----------------
+  function initCodePeek() {
+    document.querySelectorAll(".code-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSnippet = btn.dataset.snippet;
+        document.querySelectorAll(".code-tab").forEach((t) => {
+          const active = t === btn;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        renderCodePeek();
+      });
+    });
+
+    el("copy-code-btn").addEventListener("click", () => {
+      const snip = data.codeSnippets && data.codeSnippets[state.activeSnippet];
+      if (!snip) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snip.code).then(
+          () => showToast("Snippet copied to clipboard"),
+          () => showToast("Copy failed")
+        );
+      }
+    });
+    renderCodePeek();
+  }
+
+  function renderCodePeek() {
+    const snip = data.codeSnippets && data.codeSnippets[state.activeSnippet];
+    if (!snip) return;
+    el("code-peek-title").textContent = snip.title;
+    el("code-peek-path").textContent = snip.path;
+    el("code-peek-link").href = snip.url;
+    el("code-peek-body").textContent = snip.code;
+  }
+
+  // ---------------- ?focus= Recruiter Share Links ----------------
+  const FOCUS_PRESETS = {
+    databricks: { theme: "warehousing", roleId: "accordion-india", label: "Databricks, PySpark & Delta Lake (2+ yrs at Accordion)" },
+    spark: { theme: "warehousing", roleId: "accordion-india", label: "Apache Spark / PySpark & Lakehouse Development" },
+    snowflake: { theme: "warehousing", roleId: "propertyfinder-uae", label: "Snowflake (2+ yrs), Redshift & GCP Pipelines" },
+    dubai: { theme: "pipelines", roleId: "propertyfinder-uae", label: "Dubai / UAE Relocation · MENA Marketplace Experience" },
+    dbt: { theme: "pipelines", roleId: "propertyfinder-uae", label: "dbt, Dagster, Airflow & Modern ELT Pipelines" },
+    governance: { theme: "governance", roleId: "propertyfinder-uae", label: "Data Quality, Freshness SLAs & Governance" },
+    reliability: { theme: "governance", roleId: "propertyfinder-uae", label: "Production Reliability, 3-Sigma Checks & Incident RCA" },
+    cloud: { theme: "cloud", roleId: "propertyfinder-uae", label: "AWS, GCP & Cross-Cloud Migrations" },
+    aws: { theme: "cloud", roleId: "propertyfinder-uae", label: "AWS (Redshift, S3, Athena, DMS, Glue, IAM)" },
+    gcp: { theme: "cloud", roleId: "propertyfinder-uae", label: "GCP (BigQuery, GCS, Cloud Functions)" },
+    ml: { theme: "analytics-ml", roleId: "propertyfinder-uae", label: "Analytics Engineering & ML Feature Pipelines" },
+    "analytics-ml": { theme: "analytics-ml", roleId: "propertyfinder-uae", label: "Analytics Engineering & ML Feature Pipelines" },
+    leadership: { theme: "leadership", roleId: "accordion-india", label: "Technical Leadership & Stakeholder Ownership" }
+  };
+
+  function initFocusParam() {
+    if (!window.location || !window.location.search) return;
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("focus") || "").trim().toLowerCase();
+    const preset = FOCUS_PRESETS[raw];
+    if (!preset) return;
+
+    state.activeRoleId = preset.roleId;
+    setThemeFilter(preset.theme);
+    el("focus-banner-text").textContent = `Tailored recruiter view · Focus: ${preset.label}`;
+    el("focus-banner").hidden = false;
+
+    el("focus-banner-clear").addEventListener("click", () => {
+      el("focus-banner").hidden = true;
+      state.activeRoleId = null;
+      setThemeFilter("all");
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+    });
+  }
+
+  function copyFocusLink(presetKey) {
+    const base = "https://ashishraj-eng.github.io/";
+    const url = `${base}?focus=${presetKey}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        () => showToast(`Copied ${url}`),
+        () => showToast(url)
+      );
+    } else {
+      showToast(url);
+    }
+  }
+
   // ---------------- Conversion & Credentials ----------------
   function renderFooterSections() {
     el("next-heading").textContent = data.nextChapter.heading;
@@ -744,6 +863,24 @@
         label: "Toggle Dark / Light Theme",
         sub: "Appearance",
         action: () => el("theme-toggle").click()
+      },
+      {
+        group: "Share Tailored Link",
+        label: "Copy link: ?focus=dubai",
+        sub: "MENA / Dubai",
+        action: () => copyFocusLink("dubai")
+      },
+      {
+        group: "Share Tailored Link",
+        label: "Copy link: ?focus=snowflake",
+        sub: "Snowflake & GCP",
+        action: () => copyFocusLink("snowflake")
+      },
+      {
+        group: "Share Tailored Link",
+        label: "Copy link: ?focus=databricks",
+        sub: "Databricks & Spark",
+        action: () => copyFocusLink("databricks")
       },
       ...data.themes.map((t) => ({
         group: "Filter Timeline",
@@ -857,14 +994,17 @@
   renderFilters();
   renderTimeline();
   renderImpactWins();
+  renderImpactVisuals();
   renderStatus();
   initMatrixToggle();
   renderMatrix();
   initArchitecture();
   renderProjects();
+  initCodePeek();
   renderSkills();
   renderFooterSections();
   initInteractiveControls();
+  initFocusParam();
   initSpotlights();
   initScrollEffects();
 })();

@@ -738,8 +738,8 @@
     el("focus-banner").hidden = true;
     state.activeRoleId = null;
     setThemeFilter("all");
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState({}, "", window.location.pathname);
+    if (window.location && window.location.search && window.history && window.history.replaceState) {
+      window.history.replaceState({}, "", window.location.pathname + (window.location.hash || ""));
     }
   }
 

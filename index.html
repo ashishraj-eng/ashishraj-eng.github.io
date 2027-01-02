@@ -31,7 +31,15 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2027.5" />
+  <script>
+    try {
+      var t = localStorage.getItem("portfolio-theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2027.6" />
 </head>
 <body>
   <!-- Tailored ?focus= Recruiter Share Banner -->
@@ -126,7 +134,7 @@
 
             <p class="hero-summary" id="hero-summary"></p>
 
-            <div class="hero-stack-strip" id="hero-stack-strip" aria-label="Primary technical stack"></div>
+            <div class="hero-stack-strip" id="hero-stack-strip" role="list" aria-label="Primary technical stack"></div>
 
             <div class="hero-ctas">
               <button id="hero-resume-btn" type="button" class="btn btn-primary">
@@ -328,7 +336,7 @@
               <span id="code-peek-path" class="code-path"></span>
               <div class="code-bar-btns">
                 <button id="copy-code-btn" type="button" class="btn-mini">Copy</button>
-                <a id="code-peek-link" href="#" target="_blank" rel="noreferrer" class="btn-mini">Open File ↗</a>
+                <a id="code-peek-link" href="https://github.com/ashishraj-eng/Data-Engineering/blob/main/projects/marketing_attribution/dbt_project/models/marts/fct_attributed_leads.sql" target="_blank" rel="noreferrer" class="btn-mini">Open File ↗</a>
               </div>
             </div>
             <pre><code id="code-peek-body"></code></pre>
@@ -433,17 +441,17 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="cmdk-input" type="text" placeholder="Jump to role, architecture, project, filter, or resume…" autocomplete="off" />
+        <input id="cmdk-input" type="text" placeholder="Jump to role, architecture, project, filter, or resume…" autocomplete="off" aria-controls="cmdk-list" aria-autocomplete="list" />
         <kbd>ESC</kbd>
       </div>
-      <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+      <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Quick commands"></div>
     </div>
   </div>
 
   <!-- Toast Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/career.js?v=2027.5"></script>
-  <script src="app.js?v=2027.5"></script>
+  <script src="data/career.js?v=2027.6"></script>
+  <script src="app.js?v=2027.6"></script>
 </body>
 </html>

@@ -31,6 +31,15 @@
   };
 
   let toastTimer = null;
+  let lastFocusedEl = null;
+
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
   function showToast(msg) {
     const t = el("toast");
     t.textContent = msg;
@@ -41,7 +50,7 @@
 
   function openResume() {
     if (data.profile.resumePdfUrl) {
-      window.open(data.profile.resumePdfUrl, "_blank", "noopener");
+      window.open(data.profile.resumePdfUrl, "_blank", "noopener,noreferrer");
     } else {
       window.print();
     }
@@ -61,12 +70,12 @@
 
   // ---------------- Theme ----------------
   function initTheme() {
-    const saved = localStorage.getItem("portfolio-theme");
-    applyTheme(saved || "dark");
+    const saved = storageGet("portfolio-theme");
+    applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
     el("theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
-      localStorage.setItem("portfolio-theme", next);
+      storageSet("portfolio-theme", next);
       showToast(next === "dark" ? "Dark mode" : "Light mode");
     });
   }
@@ -124,7 +133,7 @@
     el("hero-summary").textContent = p.summary;
 
     el("hero-stack-strip").innerHTML = p.coreStack
-      .map((item) => `<span class="stack-chip">${esc(item)}</span>`)
+      .map((item) => `<span class="stack-chip" role="listitem">${esc(item)}</span>`)
       .join("");
 
     el("resume-action-btn").addEventListener("click", openResume);
@@ -484,11 +493,6 @@
       url: "https://github.com/ashishraj-eng/Data-Engineering/tree/main/projects/marketing_attribution",
       svg: `
         <svg class="arch-svg" viewBox="0 0 980 210" role="img" aria-label="Medallion ELT pipeline diagram">
-          <defs>
-            <linearGradient id="ag1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#2dd4bf"/><stop offset="50%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#a78bfa"/>
-            </linearGradient>
-          </defs>
           <path class="arch-line" d="M165 80 H210 M375 80 H420 M585 80 H630 M795 80 H825" />
           <path class="arch-line-branch" d="M292 120 V158 H330" />
           <path class="arch-line-branch" d="M502 120 V158 H540" />
@@ -695,8 +699,10 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(snip.code).then(
           () => showToast("Snippet copied to clipboard"),
-          () => showToast("Copy failed")
+          () => showToast("Clipboard unavailable — select & copy manually")
         );
+      } else {
+        showToast("Clipboard unavailable — select & copy manually");
       }
     });
     renderCodePeek();
@@ -728,26 +734,33 @@
     leadership: { theme: "leadership", roleId: "accordion-india", label: "Technical Leadership & Stakeholder Ownership" }
   };
 
+  function clearFocusState() {
+    el("focus-banner").hidden = true;
+    state.activeRoleId = null;
+    setThemeFilter("all");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }
+
   function initFocusParam() {
     if (!window.location || !window.location.search) return;
     const params = new URLSearchParams(window.location.search);
     const raw = (params.get("focus") || "").trim().toLowerCase();
-    const preset = FOCUS_PRESETS[raw];
+    const preset = Object.prototype.hasOwnProperty.call(FOCUS_PRESETS, raw)
+      ? FOCUS_PRESETS[raw]
+      : null;
     if (!preset) return;
 
     state.activeRoleId = preset.roleId;
     setThemeFilter(preset.theme);
     el("focus-banner-text").textContent = `Tailored recruiter view · Focus: ${preset.label}`;
     el("focus-banner").hidden = false;
-
-    el("focus-banner-clear").addEventListener("click", () => {
-      el("focus-banner").hidden = true;
-      state.activeRoleId = null;
-      setThemeFilter("all");
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState({}, "", window.location.pathname);
-      }
-    });
+    el("focus-banner-clear").addEventListener("click", clearFocusState);
+    const card = document.getElementById(`role-card-${preset.roleId}`);
+    if (card && card.classList) {
+      card.classList.add("is-highlighted");
+    }
   }
 
   function copyFocusLink(presetKey) {
@@ -783,9 +796,27 @@
   }
 
   // ---------------- Role Drawer ----------------
+  function trapFocus(container, e) {
+    if (e.key !== "Tab" || !container || !container.querySelectorAll) return;
+    const focusables = [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function openDrawer(roleId) {
     const idx = data.experience.findIndex((r) => r.id === roleId);
     if (idx === -1) return;
+    if (el("role-drawer").hidden) {
+      lastFocusedEl = document.activeElement || null;
+    }
     const item = data.experience[idx];
     state.activeRoleId = roleId;
     renderFlowMap();
@@ -799,8 +830,9 @@
       <div class="story-block"><h4>Architectural Contributions</h4><ul>${item.story.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>
       <div class="story-block"><h4>Measurable Impact</h4><ul>${item.story.impact.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>
       <div class="story-block"><h4>Technologies</h4><div class="tag-row">${item.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div></div>
-      <div class="story-block"><h4>Related Repositories</h4><div class="tag-row">${item.relatedRepos.map((n) => `<a href="https://github.com/ashishraj-eng/${esc(n)}" target="_blank" rel="noreferrer" class="tag tag-theme">${esc(n)} ↗</a>`).join("")}</div></div>
+      <div class="story-block"><h4>Related Repositories</h4><div class="tag-row">${item.relatedRepos.map((n) => `<a href="https://github.com/ashishraj-eng/${encodeURIComponent(n)}" target="_blank" rel="noreferrer" class="tag tag-theme">${esc(n)} ↗</a>`).join("")}</div></div>
     `;
+    el("drawer-body").scrollTop = 0;
 
     el("drawer-prev").disabled = idx >= data.experience.length - 1;
     el("drawer-next").disabled = idx <= 0;
@@ -817,6 +849,10 @@
     el("drawer-backdrop").hidden = true;
     el("role-drawer").hidden = true;
     document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   // ---------------- ⌘K Command Palette ----------------
@@ -832,7 +868,7 @@
         group: "Projects",
         label: p.title,
         sub: "GitHub",
-        action: () => window.open(p.repoUrl, "_blank", "noopener")
+        action: () => window.open(p.repoUrl, "_blank", "noopener,noreferrer")
       })),
       {
         group: "Sections",
@@ -845,6 +881,24 @@
         label: "Contribution Matrix (Tech × Org)",
         sub: "#impact-matrix",
         action: () => el("impact-matrix").scrollIntoView({ behavior: "smooth" })
+      },
+      {
+        group: "Sections",
+        label: "Proof of Work & Code Peek",
+        sub: "#proof-of-work",
+        action: () => el("proof-of-work").scrollIntoView({ behavior: "smooth" })
+      },
+      {
+        group: "Sections",
+        label: "Technical Expertise",
+        sub: "#skills",
+        action: () => el("skills").scrollIntoView({ behavior: "smooth" })
+      },
+      {
+        group: "Sections",
+        label: "Contact & Availability",
+        sub: "#contact",
+        action: () => el("contact").scrollIntoView({ behavior: "smooth" })
       },
       {
         group: "Actions",
@@ -899,8 +953,10 @@
   let filteredCommands = [];
 
   function openCmdk() {
+    lastFocusedEl = document.activeElement || null;
     allCommands = buildCommands();
     el("cmdk-backdrop").hidden = false;
+    document.body.style.overflow = "hidden";
     el("cmdk-input").value = "";
     state.cmdkIndex = 0;
     renderCmdkList("");
@@ -909,6 +965,12 @@
 
   function closeCmdk() {
     el("cmdk-backdrop").hidden = true;
+    document.body.style.overflow = "";
+    el("cmdk-input").setAttribute("aria-activedescendant", "");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   function renderCmdkList(query) {
@@ -918,20 +980,27 @@
     );
     if (state.cmdkIndex >= filteredCommands.length) state.cmdkIndex = 0;
     if (!filteredCommands.length) {
-      el("cmdk-list").innerHTML = `<div class="cmdk-group">No matching commands</div>`;
+      el("cmdk-list").innerHTML = `<div class="cmdk-group" role="presentation">No matching commands</div>`;
+      el("cmdk-input").setAttribute("aria-activedescendant", "");
       return;
     }
     let lastGroup = "";
     el("cmdk-list").innerHTML = filteredCommands
       .map((cmd, idx) => {
-        const heading = cmd.group !== lastGroup ? `<div class="cmdk-group">${esc(cmd.group)}</div>` : "";
+        const heading = cmd.group !== lastGroup ? `<div class="cmdk-group" role="presentation">${esc(cmd.group)}</div>` : "";
         lastGroup = cmd.group;
-        return `${heading}<button type="button" class="cmdk-item ${idx === state.cmdkIndex ? "is-selected" : ""}" data-idx="${idx}" role="option">
+        const selected = idx === state.cmdkIndex;
+        return `${heading}<button id="cmdk-opt-${idx}" type="button" class="cmdk-item ${selected ? "is-selected" : ""}" data-idx="${idx}" role="option" aria-selected="${selected}">
           <span>${esc(cmd.label)}</span>
           <span class="cmdk-item__sub">${esc(cmd.sub)}</span>
         </button>`;
       })
       .join("");
+    el("cmdk-input").setAttribute("aria-activedescendant", `cmdk-opt-${state.cmdkIndex}`);
+    const selectedEl = el(`cmdk-opt-${state.cmdkIndex}`);
+    if (selectedEl && typeof selectedEl.scrollIntoView === "function") {
+      selectedEl.scrollIntoView({ block: "nearest" });
+    }
     el("cmdk-list").querySelectorAll(".cmdk-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         const c = filteredCommands[Number(btn.dataset.idx)];
@@ -944,7 +1013,7 @@
   function initInteractiveControls() {
     el("drawer-close").addEventListener("click", closeDrawer);
     el("drawer-backdrop").addEventListener("click", closeDrawer);
-    el("clear-filters").addEventListener("click", () => setThemeFilter("all"));
+    el("clear-filters").addEventListener("click", clearFocusState);
     el("cmdk-trigger").addEventListener("click", openCmdk);
     el("cmdk-backdrop").addEventListener("click", (e) => {
       if (e.target === el("cmdk-backdrop")) closeCmdk();
@@ -962,6 +1031,7 @@
       }
       if (!el("cmdk-backdrop").hidden) {
         if (e.key === "Escape") closeCmdk();
+        else if (e.key === "Tab") trapFocus(el("cmdk-modal"), e);
         else if (e.key === "ArrowDown") {
           e.preventDefault();
           state.cmdkIndex = (state.cmdkIndex + 1) % Math.max(1, filteredCommands.length);
@@ -980,6 +1050,7 @@
       }
       if (!el("role-drawer").hidden) {
         if (e.key === "Escape") closeDrawer();
+        else if (e.key === "Tab") trapFocus(el("role-drawer"), e);
         else if (e.key === "ArrowLeft" && !el("drawer-prev").disabled) el("drawer-prev").click();
         else if (e.key === "ArrowRight" && !el("drawer-next").disabled) el("drawer-next").click();
       }

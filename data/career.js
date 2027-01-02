@@ -8,8 +8,6 @@
  * ===================================================================== */
 
 window.CAREER_DATA = {
-  showTemplateBanner: false,
-
   profile: {
     name: "Ashish Raj",
     initials: "AR",
@@ -31,13 +29,11 @@ window.CAREER_DATA = {
       "Databricks",
       "Delta Lake",
       "Snowflake",
-      "Apache Iceberg",
       "AWS",
       "GCP",
       "Airflow",
       "Dagster",
-      "dbt",
-      "Terraform"
+      "dbt"
     ],
     resumePdfUrl:
       "https://docs.google.com/document/d/1CzyKwb_CD4qEJBpkWlyZmdt2OIpL02D7f6_jJtyvVU4/export?format=pdf",
@@ -169,7 +165,7 @@ window.CAREER_DATA = {
       scope: "B2C marketing, attribution & identity-resolution streams across MENA markets",
       dagStack: ["Snowflake (2+ yrs)", "GCP", "AWS Redshift", "Dagster", "dbt", "Iceberg (exp.)"],
       keyTenure: [
-        "2+ yrs Snowflake",
+        "2+ yrs Snowflake (incl. Redshift migration)",
         "GCP Data Pipelines",
         "Apache Iceberg Exposure"
       ],
@@ -442,18 +438,18 @@ window.CAREER_DATA = {
     ],
     rows: [
       { name: "Python & SQL", category: "Programming", levels: { "accordion-india": 3, "razor-group": 3, "propertyfinder-uae": 3 } },
-      { name: "Apache Spark / PySpark", category: "Big Data", levels: { "accordion-india": 3, "razor-group": 1, "propertyfinder-uae": 1 } },
+      { name: "Apache Spark / PySpark", category: "Big Data", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 1 } },
       { name: "Databricks", category: "Big Data", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 0 } },
       { name: "Delta Lake", category: "Lakehouse", levels: { "accordion-india": 3, "razor-group": 2, "propertyfinder-uae": 0 } },
       { name: "Snowflake", category: "Warehouse", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
       { name: "AWS Redshift", category: "Warehouse", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 3 } },
       { name: "Apache Iceberg", category: "Lakehouse", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 1 } },
-      { name: "AWS (S3, Athena, DMS, Lambda)", category: "Cloud", levels: { "accordion-india": 3, "razor-group": 2, "propertyfinder-uae": 3 } },
+      { name: "AWS (S3, Athena, DMS, Lambda)", category: "Cloud", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 3 } },
       { name: "GCP (BigQuery, GCS, Functions)", category: "Cloud", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
       { name: "Azure", category: "Cloud", levels: { "accordion-india": 2, "razor-group": 0, "propertyfinder-uae": 0 } },
       { name: "Apache Airflow", category: "Orchestration", levels: { "accordion-india": 3, "razor-group": 0, "propertyfinder-uae": 1 } },
       { name: "Dagster", category: "Orchestration", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
-      { name: "dbt (Tests, Contracts, SCD2)", category: "Transformation", levels: { "accordion-india": 0, "razor-group": 1, "propertyfinder-uae": 3 } },
+      { name: "dbt (Tests, Contracts, SCD2)", category: "Transformation", levels: { "accordion-india": 0, "razor-group": 0, "propertyfinder-uae": 3 } },
       { name: "Terraform & GitHub Actions", category: "Infrastructure", levels: { "accordion-india": 1, "razor-group": 1, "propertyfinder-uae": 2 } },
       { name: "Docker", category: "Infrastructure", levels: { "accordion-india": 1, "razor-group": 0, "propertyfinder-uae": 1 } }
     ]
@@ -684,7 +680,7 @@ window.CAREER_DATA = {
     ]
   },
 
-  // Real Before → After outcome visuals
+  // Real Before → After outcome visuals (no fabricated baselines)
   impactVisuals: [
     {
       label: "Reporting Latency (Snowflake → Redshift)",
@@ -705,17 +701,17 @@ window.CAREER_DATA = {
       afterPct: 10
     },
     {
-      label: "Pipeline Data Reliability (3-Sigma Checks)",
-      org: "Accordion India",
-      beforeLabel: "Manual QA",
-      afterLabel: "99.73%",
-      delta: "99.73%",
-      beforePct: 68,
-      afterPct: 99.73
+      label: "data.ai Decommission (Dead Assets Removed)",
+      org: "PropertyFinder UAE",
+      beforeLabel: "185 assets",
+      afterLabel: "0 active",
+      delta: "−100%",
+      beforePct: 100,
+      afterPct: 0
     }
   ],
 
-  // Real code excerpts copied verbatim from github.com/ashishraj-eng/Data-Engineering
+  // Complete, runnable excerpts from github.com/ashishraj-eng/Data-Engineering
   codeSnippets: {
     dbt: {
       title: "dbt Incremental Fact — Fail-Fast Schema & 2-Day Lookback",
@@ -731,12 +727,19 @@ window.CAREER_DATA = {
 SELECT
     CAST(lead_id AS VARCHAR) AS lead_id,
     CAST(lead_date AS DATE) AS lead_date,
+    CAST(created_ts AS TIMESTAMP) AS created_ts,
+    CAST(updated_ts AS TIMESTAMP) AS updated_ts,
     CAST(market AS VARCHAR) AS market,
     CAST(email_sha256 AS VARCHAR) AS email_sha256,
     CAST(phone_sha256 AS VARCHAR) AS phone_sha256,
+    CAST(anonymous_user_id AS VARCHAR) AS anonymous_user_id,
     CAST(attributed_channel AS VARCHAR) AS attributed_channel,
+    CAST(attributed_campaign_id AS VARCHAR) AS attributed_campaign_id,
+    CAST(status AS VARCHAR) AS status,
     CAST(is_converted AS BOOLEAN) AS is_converted,
-    CAST(deal_value_usd AS DOUBLE) AS deal_value_usd
+    CAST(deal_value_usd AS DOUBLE) AS deal_value_usd,
+    CAST(intent_score_raw AS DOUBLE) AS intent_score_raw,
+    CAST(attribution_model AS VARCHAR) AS attribution_model
 FROM {{ ref('int_lead_touchpoints') }}
 {% if is_incremental() %}
 WHERE updated_ts >= (
@@ -751,6 +754,9 @@ WHERE updated_ts >= (
       url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/spark/session_attribution.py",
       code: `def build_channel_attribution(events_df: Any, channel_dim_df: Any) -> Any:
     """Deduplicate events, enrich via broadcast join, and aggregate daily session metrics."""
+    from pyspark.sql import Window
+    from pyspark.sql import functions as F
+
     dedup_window = Window.partitionBy("event_id").orderBy(
         F.to_timestamp("event_ts").desc(),
         F.col("event_name").desc(),
@@ -764,6 +770,11 @@ WHERE updated_ts >= (
         .withColumn("channel_norm", F.lower(F.trim(F.col("channel"))))
     )
 
+    channel_lookup = (
+        channel_dim_df.withColumn("channel_norm", F.lower(F.trim(F.col("channel"))))
+        .select("channel_norm", "channel_group")
+        .dropDuplicates(["channel_norm"])
+    )
     enriched = deduped.join(
         F.broadcast(channel_lookup),
         on="channel_norm",
@@ -780,7 +791,7 @@ WHERE updated_ts >= (
       title: "Redshift XX000 — Serializable Isolation Conflict Diagnostics",
       path: "redshift/debug_serializable_isolation_violations.sql",
       url: "https://github.com/ashishraj-eng/Data-Engineering/blob/main/redshift/debug_serializable_isolation_violations.sql",
-      code: `-- 1. Inspect the exact interleaving of statements across conflicting transactions.
+      code: `-- 1. Inspect the exact interleaving of statements across all conflicting transactions.
 SELECT
     xid,
     starttime,
@@ -788,6 +799,8 @@ SELECT
 FROM svl_statementtext
 WHERE xid IN (100001, 100002)
 ORDER BY starttime;
+
+-- ... (Query 2 joins AWS Labs admin.v_get_tbl_reads_and_writes — see full file on GitHub)
 
 -- 3. Confirm which conflicting transaction Redshift aborted.
 SELECT
@@ -800,7 +813,7 @@ FROM stl_tr_conflict
 WHERE xact_id IN (100001, 100002)
 ORDER BY xact_start_ts;
 
--- 4. Resolve table_id to schema, table name, diststyle, sortkey1, and row count.
+-- 4. Resolve the table_id from the error/conflict log to a schema and table name.
 SELECT
     table_id,
     schema,

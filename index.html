@@ -15,6 +15,14 @@
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ashishraj-eng.github.io/" />
+  <meta property="og:image" content="https://ashishraj-eng.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ashish Raj — Senior Data Engineer (6 Years Experience)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ashish Raj — Senior Data Engineer" />
+  <meta name="twitter:description" content="Building scalable data platforms, modern lakehouse architectures and reliable cloud-native data systems." />
+  <meta name="twitter:image" content="https://ashishraj-eng.github.io/assets/og-preview.png" />
   <meta name="theme-color" content="#07080d" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,9 +31,16 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2027.4" />
+  <link rel="stylesheet" href="styles.css?v=2027.5" />
 </head>
 <body>
+  <!-- Tailored ?focus= Recruiter Share Banner -->
+  <div id="focus-banner" class="focus-banner" hidden>
+    <div class="container focus-banner__inner">
+      <span id="focus-banner-text"></span>
+      <button id="focus-banner-clear" class="banner-dismiss" type="button">Show full portfolio</button>
+    </div>
+  </div>
   <!-- Scroll Reading Progress -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -179,6 +194,18 @@
 
         <!-- 30-Second Impact Wins Bento View -->
         <div class="impact-bento" id="impact-bento" hidden></div>
+
+        <!-- Verified Before → After Impact Visuals -->
+        <div class="bento-card impact-bars-card spotlight-card reveal">
+          <div class="impact-bars-head">
+            <div>
+              <span class="mono-label">VERIFIED BEFORE → AFTER</span>
+              <h3>Measured Engineering Impact</h3>
+            </div>
+            <span class="impact-bars-note">Sourced strictly from production resume outcomes</span>
+          </div>
+          <div class="impact-bars-grid" id="impact-bars-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -264,9 +291,49 @@
               CI-verified engineering artifacts from <a id="pow-profile-link" href="https://github.com/ashishraj-eng" target="_blank" rel="noreferrer">@ashishraj-eng/Data-Engineering</a> — problem statement, architecture, decisions, and real source links.
             </p>
           </div>
+          <a
+            href="https://github.com/ashishraj-eng/Data-Engineering/actions/workflows/ci.yml"
+            target="_blank"
+            rel="noreferrer"
+            class="ci-badge-link"
+            aria-label="View live GitHub Actions CI status for Data-Engineering"
+          >
+            <img
+              src="https://github.com/ashishraj-eng/Data-Engineering/actions/workflows/ci.yml/badge.svg"
+              alt="Data-Engineering GitHub Actions CI"
+              loading="lazy"
+            />
+          </a>
         </div>
 
         <div class="project-grid" id="project-grid"></div>
+
+        <!-- Interactive Real Code Peek Viewer -->
+        <div class="bento-card code-peek-card spotlight-card reveal">
+          <div class="code-peek-head">
+            <div>
+              <span class="mono-label">REAL CODE PEEK · NO CLICK-OUT</span>
+              <h3 id="code-peek-title">dbt Incremental Model with Fail-Fast Schema &amp; Lookback Window</h3>
+            </div>
+            <div class="code-peek-actions">
+              <div class="segmented" role="tablist" aria-label="Choose code snippet">
+                <button class="seg-btn is-active code-tab" data-snippet="dbt" type="button" role="tab" aria-selected="true">dbt SQL</button>
+                <button class="seg-btn code-tab" data-snippet="spark" type="button" role="tab" aria-selected="false">PySpark</button>
+                <button class="seg-btn code-tab" data-snippet="redshift" type="button" role="tab" aria-selected="false">Redshift SQL</button>
+              </div>
+            </div>
+          </div>
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span id="code-peek-path" class="code-path"></span>
+              <div class="code-bar-btns">
+                <button id="copy-code-btn" type="button" class="btn-mini">Copy</button>
+                <a id="code-peek-link" href="#" target="_blank" rel="noreferrer" class="btn-mini">Open File ↗</a>
+              </div>
+            </div>
+            <pre><code id="code-peek-body"></code></pre>
+          </div>
+        </div>
 
         <div class="secondary-repos reveal">
           <p class="mono-label">Earlier &amp; Supporting Public Repositories</p>
@@ -376,7 +443,7 @@
   <!-- Toast Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="data/career.js?v=2027.4"></script>
-  <script src="app.js?v=2027.4"></script>
+  <script src="data/career.js?v=2027.5"></script>
+  <script src="app.js?v=2027.5"></script>
 </body>
 </html>
